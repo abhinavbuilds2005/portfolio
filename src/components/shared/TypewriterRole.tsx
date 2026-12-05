@@ -20,7 +20,7 @@ export const TypewriterRole: React.FC<TypewriterRoleProps> = ({
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
-  const [currentText, setCurrentText] = useState('');
+  const [currentText, setCurrentText] = useState(phrases[0] ?? '');
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {

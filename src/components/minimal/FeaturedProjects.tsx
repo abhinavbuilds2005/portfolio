@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   ExternalLink,
   ArrowRight,
@@ -7,700 +7,476 @@ import {
   Trophy,
   ShoppingCart,
   Cpu,
-  CheckCircle2,
-  Play,
-  Pause,
-  Layers,
   Sparkles,
-  ChevronRight,
-  ChevronLeft,
+  Zap,
   ShieldCheck,
+  Database,
+  Fingerprint,
   TrendingUp,
-  Fingerprint
 } from 'lucide-react';
 import { Project } from '../../lib/types';
 import { PROJECTS } from '../../data/projects';
-import { MagneticButton } from '../editorial/MagneticButton';
+import { BlurRevealText } from '../effects/BlurRevealText';
 
 interface FeaturedProjectsProps {
   onOpenCaseStudy: (project: Project) => void;
 }
 
+/**
+ * Live continuous mini-UI simulations inside each of the 6 3x2 Project Cards.
+ */
+const ProjectSimulationCanvas: React.FC<{ id: string }> = ({ id }) => {
+  switch (id) {
+    case 'docushield':
+      return (
+        <div
+          className="h-44 p-4 relative overflow-hidden flex flex-col justify-between border-b border-white/10"
+          style={{ background: 'radial-gradient(circle at 50% 0%, rgba(239,68,68,0.32), #0a0a0e 75%)' }}
+        >
+          {/* Sweeping Laser Line */}
+          <motion.div
+            animate={{ top: ['10%', '88%', '10%'] }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#ff9a45] to-transparent shadow-[0_0_12px_#ff9a45]"
+          />
+          <div className="bg-black/75 border border-white/10 rounded-xl p-2.5 font-mono text-[11px] flex items-center justify-between">
+            <span className="text-zinc-300">ela_check(aadhaar_img)</span>
+            <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px]">✗ Bypass Blocked</span>
+          </div>
+          <div className="bg-black/85 border border-emerald-500/40 rounded-xl p-2.5 font-mono text-[11px] flex items-center justify-between shadow-lg">
+            <span className="text-white">verhoeff_d5(uid)</span>
+            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">✓ Valid &lt;42ms</span>
+          </div>
+        </div>
+      );
+
+    case 'smartcart':
+      return (
+        <div
+          className="h-44 p-4 relative overflow-hidden flex flex-col justify-between border-b border-white/10"
+          style={{ background: 'radial-gradient(circle at 50% 0%, rgba(16,185,129,0.3), #0a0a0e 75%)' }}
+        >
+          <div className="flex items-center justify-between">
+            <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] font-bold">
+              PCA 3D · 85% Var
+            </span>
+            <span className="text-[10px] font-mono text-[#b9b9c0]">K-Means Silhouette</span>
+          </div>
+          <div className="flex items-end gap-2 h-20 pt-2">
+            {[45, 82, 60, 95, 70, 52, 88].map((h, i) => (
+              <div
+                key={i}
+                style={{ height: `${h}%`, animation: `fx-bxBar 2s ease-in-out ${i * 0.16}s infinite` }}
+                className="flex-1 rounded-t-md bg-gradient-to-t from-emerald-500/40 to-emerald-400 origin-bottom"
+              />
+            ))}
+          </div>
+        </div>
+      );
+
+    case 'ats-resume-analyzer':
+      return (
+        <div
+          className="h-44 p-4 relative overflow-hidden flex flex-col justify-between border-b border-white/10"
+          style={{ background: 'radial-gradient(circle at 50% 0%, rgba(232,100,168,0.34), #0a0a0e 75%)' }}
+        >
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { label: 'Semantic', pct: '94%', color: '#e864a8' },
+              { label: 'Format', pct: '92%', color: '#ff9a45' },
+              { label: 'Keywords', pct: '89%', color: '#8f6cf0' },
+            ].map((item) => (
+              <div key={item.label} className="bg-black/70 border border-white/10 rounded-xl p-2 text-center">
+                <div className="font-mono text-xs font-extrabold" style={{ color: item.color }}>
+                  {item.pct}
+                </div>
+                <div className="text-[9px] text-[#b9b9c0] mt-0.5">{item.label}</div>
+              </div>
+            ))}
+          </div>
+          <div className="bg-black/80 border border-[#e864a8]/40 rounded-xl px-3 py-2 flex items-center justify-between text-[11px] font-mono">
+            <span className="text-white">Rolling Chunks (MiniLM-L6)</span>
+            <span className="text-[#e864a8] font-bold">92% ATS ✓</span>
+          </div>
+        </div>
+      );
+
+    case 'attendpro':
+      return (
+        <div
+          className="h-44 p-4 relative overflow-hidden flex items-center justify-between gap-2 border-b border-white/10"
+          style={{ background: 'radial-gradient(circle at 50% 0%, rgba(6,182,212,0.3), #0a0a0e 75%)' }}
+        >
+          <div className="flex-1 h-24 rounded-xl bg-black/70 border border-cyan-400/35 flex flex-col items-center justify-center p-2">
+            <Fingerprint className="w-6 h-6 text-cyan-400 animate-pulse" />
+            <span className="font-mono text-[9px] text-white mt-1.5">FaceNet 128D</span>
+          </div>
+          <div className="font-mono text-xs font-bold text-cyan-300 animate-pulse">⇄</div>
+          <div className="flex-1 h-24 rounded-xl bg-black/70 border border-[#8f6cf0]/45 flex flex-col items-center justify-center p-2">
+            <Sparkles className="w-6 h-6 text-[#8f6cf0]" />
+            <span className="font-mono text-[9px] text-white mt-1.5">Voiceprint</span>
+          </div>
+        </div>
+      );
+
+    case 'creditwise':
+      return (
+        <div
+          className="h-44 p-4 relative overflow-hidden flex flex-col justify-between border-b border-white/10"
+          style={{ background: 'radial-gradient(circle at 50% 0%, rgba(59,130,246,0.32), #0a0a0e 75%)' }}
+        >
+          <div className="flex flex-wrap gap-1.5">
+            {['SMOTE In-Fold', 'PR-AUC Frontier', 'SHAP Odds'].map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 font-mono text-[10px] font-semibold"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="bg-black/80 border border-white/15 rounded-xl p-2.5 flex items-center justify-between font-mono text-[11px]">
+            <span className="text-zinc-300">Default Risk Model</span>
+            <span className="text-emerald-400 font-bold">0% CV Leakage ✓</span>
+          </div>
+        </div>
+      );
+
+    default:
+      return (
+        <div
+          className="h-44 p-4 relative overflow-hidden flex flex-col justify-between border-b border-white/10"
+          style={{ background: 'radial-gradient(circle at 50% 0%, rgba(255,154,69,0.3), #0a0a0e 75%)' }}
+        >
+          <div className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-rose-500" />
+            <span className="w-2 h-2 rounded-full bg-amber-500" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="font-mono text-[10px] text-zinc-400 ml-1">portfolio.build()</span>
+          </div>
+          <div className="space-y-1.5 font-mono text-[10px]">
+            <div className="px-2.5 py-1.5 rounded-lg bg-black/75 border border-white/10 text-zinc-300">
+              $ tsc --noEmit &amp;&amp; vite build
+            </div>
+            <div className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-bold">
+              ✓ Serverless + UI Verified
+            </div>
+          </div>
+        </div>
+      );
+  }
+};
+
 export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onOpenCaseStudy }) => {
-  const [showAllProjects, setShowAllProjects] = useState(false);
-  const [activeTab, setActiveTab] = useState<'aadhaar' | 'forensics'>('aadhaar');
+  const [selectedView, setSelectedView] = useState<'bento' | 'flagship'>('bento');
 
-  // Carousel motion state for the moving project stream
-  const [streamIndex, setStreamIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
-  const [streamProgress, setStreamProgress] = useState(0);
+  const techPills = [
+    'Python',
+    'PyTorch',
+    'OpenCV',
+    'EasyOCR',
+    'FastAPI',
+    'Scikit-Learn',
+    'SMOTE',
+    'PCA',
+    'Sentence Transformers',
+    'spaCy',
+    'Groq Llama 3',
+    'Docker',
+    'PostgreSQL',
+    'CI/CD',
+  ];
 
-  // Retrieve key featured projects
-  const docushieldProject = PROJECTS.find((p) => p.id === 'docushield') || PROJECTS[0];
-  const smartcartProject = PROJECTS.find((p) => p.id === 'smartcart') || PROJECTS[3];
-  const atsProject = PROJECTS.find((p) => p.id === 'ats-resume') || PROJECTS[2];
-  const otherProjects = PROJECTS.filter((p) => p.id !== 'docushield' && p.id !== 'smartcart' && p.id !== 'ats-resume');
+  const targetOutcomes = [
+    {
+      role: 'AI / ML Engineer',
+      stack: 'LogReg · SMOTE · PR-AUC · SHAP',
+      outcome: 'Calibrated risk pipelines with 0% cross-validation data leakage.',
+      icon: <Cpu className="w-5 h-5 text-[#ff9a45]" />,
+    },
+    {
+      role: 'Computer Vision Engineer',
+      stack: 'OpenCV · ELA · ORB · FaceNet 128D',
+      outcome: 'Pixel-level tamper detection unified with deterministic check digits.',
+      icon: <ShieldCheck className="w-5 h-5 text-[#e864a8]" />,
+    },
+    {
+      role: 'Applied GenAI Builder',
+      stack: 'Groq LPU · MiniLM-L6 · spaCy · RAG',
+      outcome: 'Zero-truncation rolling chunk retrieval + deterministic fallbacks.',
+      icon: <Sparkles className="w-5 h-5 text-[#8f6cf0]" />,
+    },
+    {
+      role: 'AI Backend Engineer',
+      stack: 'FastAPI · Docker · ONNX · Postgres',
+      outcome: 'Decoupled async REST microservices benchmarked under 42ms.',
+      icon: <Database className="w-5 h-5 text-emerald-600" />,
+    },
+  ];
 
-  // Auto-motion loop for moving stream
-  useEffect(() => {
-    if (!isPlaying || isHovered) return;
-
-    const timer = setInterval(() => {
-      setStreamProgress((prev) => {
-        if (prev >= 100) {
-          setStreamIndex((curr) => (curr + 1) % PROJECTS.length);
-          return 0;
-        }
-        return prev + 2;
-      });
-    }, 80);
-
-    return () => clearInterval(timer);
-  }, [isPlaying, isHovered]);
-
-  const handleNextStream = () => {
-    setStreamIndex((prev) => (prev + 1) % PROJECTS.length);
-    setStreamProgress(0);
+  const getBadgeIcon = (id: string) => {
+    switch (id) {
+      case 'docushield':
+        return <Trophy className="w-4 h-4 text-[#ff9a45]" />;
+      case 'smartcart':
+        return <ShoppingCart className="w-4 h-4 text-emerald-400" />;
+      case 'ats-resume-analyzer':
+        return <Cpu className="w-4 h-4 text-[#e864a8]" />;
+      case 'attendpro':
+        return <Fingerprint className="w-4 h-4 text-cyan-400" />;
+      case 'creditwise':
+        return <TrendingUp className="w-4 h-4 text-blue-400" />;
+      default:
+        return <Code className="w-4 h-4 text-[#ff9a45]" />;
+    }
   };
 
-  const handlePrevStream = () => {
-    setStreamIndex((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length);
-    setStreamProgress(0);
-  };
+  const docushield = PROJECTS.find((p) => p.id === 'docushield') || PROJECTS[0];
 
   return (
-    <section id="projects" className="py-20 px-6 sm:px-10 max-w-7xl mx-auto">
-      {/* ======================================================================= */}
-      {/* 1. SECTION HEADER (FAITHFUL TO REFERENCE DESIGN)                        */}
-      {/* ======================================================================= */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <span className="font-sans font-bold text-xs tracking-wider uppercase text-[#6366F1] block mb-2">
-            — PROJECTS
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#111827] tracking-tight font-sans">
-            Featured Projects
-          </h2>
-          <p className="text-sm sm:text-base text-[#4B5563] max-w-2xl mt-3 leading-relaxed font-normal">
-            A selection of my work focused on AI/ML, Computer Vision and real-world problem-solving. Each project reflects my approach, implementation and impact.
-          </p>
-        </div>
-
-        <button
-          onClick={() => setShowAllProjects(!showAllProjects)}
-          className="inline-flex items-center gap-2 bg-white text-[#111827] border border-[#E5E7EB] hover:bg-slate-50 hover:border-slate-300 active:scale-95 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide shadow-xs transition-all cursor-pointer whitespace-nowrap self-start md:self-auto"
-        >
-          <span>{showAllProjects ? 'Show Featured Only' : 'View All Projects'}</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
-      </div>
-
-      {/* ======================================================================= */}
-      {/* 2. ASYMMETRIC SIGNATURE GRID (PIXEL-PERFECT REFERENCE MATCH)             */}
-      {/* ======================================================================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
-        {/* ===================================================================== */}
-        {/* LEFT COLUMN: DOCUSHIELD AI DARK SPOTLIGHT CARD (7 Cols)                */}
-        {/* ===================================================================== */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-7 bg-[#0B0F19] rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden border border-white/10 shadow-[0_25px_60px_rgba(11,15,25,0.4)] flex flex-col justify-between"
-        >
-          {/* Subtle Ambient Violet Glow Backdrop */}
-          <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#6366F1]/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-[#8B5CF6]/15 rounded-full blur-3xl pointer-events-none" />
-
-          {/* Top Row: SIH Badge & Forensic Mode Toggle */}
-          <div className="flex items-center justify-between mb-6 z-10">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-semibold text-amber-300">
-                <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                <span>SIH 2026</span>
-              </span>
-
-              {/* View Toggle: Aadhaar Hologram vs High-Res Forensic Scan */}
-              <div className="hidden sm:inline-flex items-center bg-white/5 border border-white/10 rounded-full p-0.5 text-[11px] font-mono">
-                <button
-                  onClick={() => setActiveTab('aadhaar')}
-                  className={`px-2.5 py-0.5 rounded-full transition-all ${
-                    activeTab === 'aadhaar'
-                      ? 'bg-white text-[#111827] font-semibold'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  3D ID Visual
-                </button>
-                <button
-                  onClick={() => setActiveTab('forensics')}
-                  className={`px-2.5 py-0.5 rounded-full transition-all ${
-                    activeTab === 'forensics'
-                      ? 'bg-white text-[#111827] font-semibold'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Forensic UI
-                </button>
-              </div>
-            </div>
-
-            <a
-              href="https://github.com/abhinavbuilds2005/DocuShield"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white transition-colors p-1"
-              title="Open GitHub Repository"
-            >
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
-
-          {/* Main Card Content & 3D Document Split */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto z-10">
-            {/* Project Details (Cols 1-7) */}
-            <div className="md:col-span-6 lg:col-span-7">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2 group">
-                <span className="group-hover:text-indigo-300 transition-colors">DocuShield AI</span>
-                <ExternalLink className="w-5 h-5 text-slate-400 group-hover:text-indigo-300 transition-colors" />
-              </h3>
-
-              <p className="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed font-normal">
-                AI-Based Identity & Document Forensic Screening System for Aadhaar, PAN, Driving License & Passport.
-              </p>
-
-              {/* Technology Tags */}
-              <div className="flex flex-wrap gap-2 mt-5">
-                {['Computer Vision', 'OCR', 'FastAPI', 'React'].map((tag) => (
-                  <span
-                    key={tag}
-                    className="bg-white/10 text-slate-200 text-xs px-3 py-1 rounded-full font-medium border border-white/5"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 mt-6">
-                <MagneticButton strength={0.3}>
-                  <button
-                    onClick={() => onOpenCaseStudy(docushieldProject)}
-                    className="inline-flex items-center gap-2 bg-white text-[#111827] hover:bg-slate-100 active:scale-95 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide shadow-sm transition-all cursor-pointer"
-                  >
-                    <span>View Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </MagneticButton>
-
-                <MagneticButton strength={0.25}>
-                  <a
-                    href="https://github.com/abhinavbuilds2005/DocuShield"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 bg-transparent border border-white/20 text-white hover:bg-white/10 active:scale-95 px-4 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer"
-                  >
-                    <Code className="w-3.5 h-3.5" />
-                    <span>Code</span>
-                  </a>
-                </MagneticButton>
-              </div>
-            </div>
-
-            {/* Visual Showcase (Cols 8-12): 3D Aadhaar or Forensic Scan with Levitation */}
-            <div className="md:col-span-6 lg:col-span-5 relative flex items-center justify-center pt-4 md:pt-0">
-              {/* Outer Neon Glow Frame */}
-              <div className="absolute inset-0 border border-[#8B5CF6]/40 rounded-2xl blur-xs pointer-events-none" />
-
-              {/* Levitating 3D Container with gentle smooth floating */}
-              <motion.div
-                animate={{
-                  y: [0, -8, 0],
-                  rotateZ: [-0.3, 0.3, -0.3],
-                }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="w-full relative"
-              >
-                {activeTab === 'aadhaar' ? (
-                  /* 3D Realistic Aadhaar Card matching reference design */
-                  <div className="w-full max-w-[275px] mx-auto bg-[#FAF8F5] text-slate-800 rounded-xl p-3 shadow-2xl border border-white/80 relative transform rotate-y-[-8deg] rotate-x-[4deg] hover:rotate-0 transition-transform duration-500">
-                    {/* Top Indian Tricolor Line */}
-                    <div className="h-0.5 w-full bg-gradient-to-r from-[#FF9933] via-slate-300 to-[#128807] mb-2 rounded-full" />
-
-                    {/* Emblem & Header */}
-                    <div className="flex items-center justify-between border-b border-slate-300/80 pb-1.5 mb-2">
-                      <div className="flex items-center gap-1.5">
-                        <svg className="w-4 h-4 text-amber-700" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 2L14 6H10L12 2ZM8 7H16V9H8V7ZM7 10H17V12H7V10ZM9 13H15V15H9V13ZM6 16H18V18H6V16ZM4 19H20V21H4V19Z" />
-                        </svg>
-                        <div>
-                          <div className="text-[9px] font-bold text-slate-900 leading-none">भारत सरकार</div>
-                          <div className="text-[7px] font-medium text-slate-700 leading-none">Government of India</div>
-                        </div>
-                      </div>
-                      <div className="text-amber-800">
-                        <Fingerprint className="w-4 h-4 text-amber-700" />
-                      </div>
-                    </div>
-
-                    {/* Body: Photo silhouette, redacted text, QR code */}
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-12 h-14 bg-slate-300 rounded border border-slate-400 flex items-center justify-center text-slate-500 overflow-hidden shrink-0">
-                        <svg className="w-7 h-7 fill-current text-slate-400" viewBox="0 0 24 24">
-                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                        </svg>
-                      </div>
-
-                      <div className="space-y-1.5 flex-1">
-                        <div className="h-2 bg-slate-300 rounded w-4/5" />
-                        <div className="h-1.5 bg-slate-200 rounded w-full" />
-                        <div className="h-1.5 bg-slate-200 rounded w-3/4" />
-                        <div className="h-1.5 bg-slate-200 rounded w-2/3" />
-                      </div>
-
-                      <div className="w-11 h-11 bg-white border border-slate-300 p-0.5 rounded shrink-0 flex items-center justify-center">
-                        <div className="w-full h-full bg-slate-900 grid grid-cols-3 gap-0.5 p-0.5">
-                          <div className="bg-white" />
-                          <div className="bg-slate-900" />
-                          <div className="bg-white" />
-                          <div className="bg-slate-900" />
-                          <div className="bg-white" />
-                          <div className="bg-slate-900" />
-                          <div className="bg-white" />
-                          <div className="bg-slate-900" />
-                          <div className="bg-white" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Aadhaar Number */}
-                    <div className="text-center font-mono text-[9px] font-bold text-slate-800 tracking-widest pt-1 border-t border-slate-200">
-                      XXXX XXXX 4189
-                    </div>
-
-                    {/* Floating "Verified Authentic Document" Badge */}
-                    <div className="absolute -bottom-3 -right-2 bg-[#0B1320]/95 backdrop-blur-md border border-emerald-500/50 text-white px-2.5 py-1.5 rounded-xl shadow-2xl flex items-center gap-1.5">
-                      <div className="w-3.5 h-3.5 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center shrink-0">
-                        <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />
-                      </div>
-                      <div>
-                        <div className="text-[9px] font-bold text-white leading-tight">Verified</div>
-                        <div className="text-[7.5px] text-slate-300 leading-tight">Authentic Document</div>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  /* High-Res Forensic UI Scan Preview */
-                  <div className="rounded-xl overflow-hidden border border-white/20 shadow-2xl bg-[#090D14]">
-                    <img
-                      src="/project_docushield_minimal.jpg"
-                      alt="DocuShield Forensics Scanning Pipeline"
-                      className="w-full h-auto object-cover"
-                    />
-                    <div className="p-2 bg-[#0E1522] border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-300">
-                      <span className="flex items-center gap-1 text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        98.4% Match
-                      </span>
-                      <span>ELA Heatmap Active</span>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* ===================================================================== */}
-        {/* RIGHT COLUMN: SMARTCART & ATS RESUME STACKED CARDS (5 Cols)           */}
-        {/* ===================================================================== */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-          {/* 1. TOP CARD: SMARTCART CLUSTERING */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            whileHover={{ y: -5, scale: 1.01 }}
-            onClick={() => onOpenCaseStudy(smartcartProject)}
-            className="bg-white rounded-3xl p-6 border border-[#E5E7EB] shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(99,102,241,0.08)] hover:border-indigo-200 transition-all cursor-pointer flex flex-col justify-between group h-full"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex-1">
-                {/* Purple Icon Box */}
-                <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-[#8B5CF6] mb-4 group-hover:scale-105 transition-transform">
-                  <ShoppingCart className="w-5 h-5" />
-                </div>
-
-                <h3 className="text-xl font-bold text-[#111827] tracking-tight flex items-center gap-1.5">
-                  <span className="group-hover:text-[#6366F1] transition-colors">SmartCart Clustering</span>
-                  <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#6366F1] transition-colors" />
-                </h3>
-
-                <p className="text-xs text-[#4B5563] mt-2 leading-relaxed">
-                  Customer segmentation using KMeans for retail analytics.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 mt-4">
-                  {['ML', 'KMeans', 'Streamlit'].map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[11px] font-mono px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded-md font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right Visual: High-Res Project UI / Visualizer */}
-              <div className="w-32 sm:w-36 shrink-0 aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 shadow-sm relative group-hover:border-indigo-300 transition-colors bg-slate-50">
-                <img
-                  src="/project_smartcart_minimal.jpg"
-                  alt="SmartCart Clustering Visualizer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-                <div className="absolute bottom-1 right-1 text-[8px] font-mono font-bold bg-[#111827]/80 text-white px-1.5 py-0.5 rounded">
-                  PCA 3D
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* 2. BOTTOM CARD: ATS RESUME ANALYZER */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            whileHover={{ y: -5, scale: 1.01 }}
-            onClick={() => onOpenCaseStudy(atsProject)}
-            className="bg-white rounded-3xl p-6 border border-[#E5E7EB] shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(99,102,241,0.08)] hover:border-indigo-200 transition-all cursor-pointer flex flex-col justify-between group h-full"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex-1">
-                {/* Purple Icon Box */}
-                <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-[#8B5CF6] mb-4 group-hover:scale-105 transition-transform">
-                  <Cpu className="w-5 h-5" />
-                </div>
-
-                <h3 className="text-xl font-bold text-[#111827] tracking-tight flex items-center gap-1.5">
-                  <span className="group-hover:text-[#6366F1] transition-colors">ATS Resume Analyzer</span>
-                  <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#6366F1] transition-colors" />
-                </h3>
-
-                <p className="text-xs text-[#4B5563] mt-2 leading-relaxed">
-                  AI-powered resume screening and ATS score prediction.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 mt-4">
-                  {['NLP', 'Classification', 'Streamlit'].map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[11px] font-mono px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded-md font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right Visual: High-Res Project UI / 92% Gauge */}
-              <div className="w-32 sm:w-36 shrink-0 aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 shadow-sm relative group-hover:border-indigo-300 transition-colors bg-slate-50">
-                <img
-                  src="/project_ats_resume_minimal.jpg"
-                  alt="ATS Resume Analyzer Score"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-                <div className="absolute bottom-1 right-1 text-[8px] font-mono font-bold bg-[#6366F1] text-white px-1.5 py-0.5 rounded shadow-xs">
-                  92% ATS
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* ======================================================================= */}
-      {/* 3. DYNAMIC MOVING PROJECT SHOWCASE CAROUSEL (USER'S MOTION REQUEST)       */}
-      {/* ======================================================================= */}
-      <div className="mt-14 bg-white/60 backdrop-blur-sm border border-[#E5E7EB] rounded-3xl p-6 sm:p-8 shadow-xs">
-        {/* Stream Header & Motion Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#6366F1] animate-ping" />
-            <h4 className="text-sm font-bold text-[#111827] uppercase tracking-wider font-mono">
-              Live Architecture Stream
-            </h4>
-            <span className="text-xs text-slate-400 font-mono">
-              ({streamIndex + 1} of {PROJECTS.length})
+    <section id="projects" className="py-20 sm:py-24 border-t border-white/10">
+      <div className="px-5 sm:px-10 max-w-7xl mx-auto">
+        {/* 1. HEADER */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="font-sans font-bold text-xs tracking-widest uppercase text-[#ff8a3d] block mb-3">
+              — WHAT I&apos;VE SHIPPED
             </span>
+            <BlurRevealText
+              text="Build 6+ Deployed AI Systems."
+              gradientHighlight="6+ Deployed"
+              className="fx-h2 text-4xl sm:text-5xl lg:text-6xl"
+            />
+            <p className="text-sm sm:text-base text-[#b9b9c0] max-w-2xl mt-3 leading-relaxed">
+              Every card below runs a live simulation preview of the underlying engineering architecture. Click any card to inspect full benchmarks, tradeoffs, and live links.
+            </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Play/Pause Button */}
+          <div className="inline-flex items-center bg-[#0e0e12] border border-white/15 rounded-full p-1 text-xs font-semibold self-start md:self-auto">
             <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="inline-flex items-center gap-1.5 bg-[#111827] text-white hover:bg-[#1F2937] active:scale-95 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-              title={isPlaying ? 'Pause Auto Motion' : 'Start Auto Motion'}
+              onClick={() => setSelectedView('bento')}
+              className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
+                selectedView === 'bento'
+                  ? 'bg-gradient-to-r from-[#ff9a45] via-[#e864a8] to-[#8f6cf0] text-black font-bold'
+                  : 'text-[#b9b9c0] hover:text-white'
+              }`}
             >
-              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-              <span>{isPlaying ? 'Pause Motion' : 'Auto Motion'}</span>
-            </button>
-
-            {/* Prev / Next Arrows */}
-            <button
-              onClick={handlePrevStream}
-              className="w-7 h-7 rounded-full bg-white border border-[#E5E7EB] flex items-center justify-center text-[#111827] hover:bg-slate-50 transition-colors cursor-pointer"
-              aria-label="Previous Project"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
+              3×2 Simulation Grid
             </button>
             <button
-              onClick={handleNextStream}
-              className="w-7 h-7 rounded-full bg-white border border-[#E5E7EB] flex items-center justify-center text-[#111827] hover:bg-slate-50 transition-colors cursor-pointer"
-              aria-label="Next Project"
+              onClick={() => setSelectedView('flagship')}
+              className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
+                selectedView === 'flagship'
+                  ? 'bg-gradient-to-r from-[#ff9a45] via-[#e864a8] to-[#8f6cf0] text-black font-bold'
+                  : 'text-[#b9b9c0] hover:text-white'
+              }`}
             >
-              <ChevronRight className="w-3.5 h-3.5" />
+              Flagship Spotlight
             </button>
           </div>
         </div>
 
-        {/* Animated Progress Timeline Bar */}
-        <div className="w-full h-1 bg-slate-200 rounded-full mb-6 overflow-hidden">
-          <motion.div
-            className="h-full bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7]"
-            style={{
-              width: isPlaying && !isHovered
-                ? `${((streamIndex + streamProgress / 100) / PROJECTS.length) * 100}%`
-                : `${((streamIndex + 1) / PROJECTS.length) * 100}%`,
-            }}
-            transition={{ duration: 0.08 }}
-          />
-        </div>
-
-        {/* Moving Active Showcase Card */}
-        <div
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          className="relative"
-        >
-          {(() => {
-            const current = PROJECTS[streamIndex];
-            return (
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="bg-white rounded-2xl border border-[#E5E7EB] p-5 sm:p-7 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
-              >
-                {/* Details (Cols 1-7) */}
-                <div className="md:col-span-7 space-y-4">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono font-bold text-[#6366F1] bg-indigo-50 px-2 py-0.5 rounded uppercase">
-                      {current.categoryLabel}
-                    </span>
-                    <span className="text-[10px] font-mono text-slate-400">
-                      ID: {current.id}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h5 className="text-xl sm:text-2xl font-bold text-[#111827] tracking-tight">
-                      {current.title}
-                    </h5>
-                    <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5 leading-relaxed font-normal">
-                      {current.summary}
-                    </p>
-                  </div>
-
-                  {/* Architectural Metrics Chips */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                    {current.metrics.map((m, idx) => (
-                      <div key={idx} className="bg-slate-50 border border-slate-100 p-2 rounded-lg">
-                        <div className="text-[9px] font-mono text-slate-400 uppercase tracking-wide">
-                          {m.label}
-                        </div>
-                        <div className="text-xs font-bold text-[#111827] mt-0.5 truncate">
-                          {m.value}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex items-center gap-3 pt-2">
-                    <button
-                      onClick={() => onOpenCaseStudy(current)}
-                      className="inline-flex items-center gap-1.5 bg-[#111827] text-white hover:bg-[#1F2937] active:scale-95 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer"
-                    >
-                      <span>Architecture Dossier</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-
-                    <a
-                      href={current.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-white border border-[#E5E7EB] text-[#111827] hover:bg-slate-50 active:scale-95 px-3.5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer"
-                    >
-                      <Code className="w-3.5 h-3.5 text-[#6366F1]" />
-                      <span>Code</span>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Right Visual: Levitating Browser Viewport (Cols 8-12) */}
-                <div className="md:col-span-5 relative">
-                  <motion.div
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                    onClick={() => onOpenCaseStudy(current)}
-                    className="w-full bg-[#0F1422] rounded-xl border border-white/10 shadow-lg overflow-hidden cursor-pointer group"
-                  >
-                    {/* Header dots */}
-                    <div className="bg-[#181D2F] px-3 py-2 border-b border-white/10 flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-2 h-2 rounded-full bg-red-400/80" />
-                        <div className="w-2 h-2 rounded-full bg-amber-400/80" />
-                        <div className="w-2 h-2 rounded-full bg-emerald-400/80" />
-                      </div>
-                      <span className="text-[10px] font-mono text-slate-400">
-                        {current.id}.pipeline/verified
-                      </span>
-                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-white transition-colors" />
-                    </div>
-
-                    <div className="relative aspect-video bg-[#0A0D15] overflow-hidden">
-                      <img
-                        src={current.image}
-                        alt={current.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  </motion.div>
-                </div>
-              </motion.div>
-            );
-          })()}
-        </div>
-
-        {/* Quick project selectors */}
-        <div className="flex items-center gap-2 overflow-x-auto pt-4 scrollbar-none">
-          {PROJECTS.map((proj, idx) => {
-            const isCurrent = streamIndex === idx;
-            return (
-              <button
+        {/* 2A. EXACT 3x2 SIMULATION BENTO GRID */}
+        {selectedView === 'bento' && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            {PROJECTS.map((proj) => (
+              <div
                 key={proj.id}
-                onClick={() => {
-                  setStreamIndex(idx);
-                  setStreamProgress(0);
-                }}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
-                  isCurrent
-                    ? 'bg-[#111827] text-white shadow-xs'
-                    : 'bg-white text-[#4B5563] border border-[#E5E7EB] hover:bg-slate-50'
-                }`}
+                onClick={() => onOpenCaseStudy(proj)}
+                className="fx-card rounded-3xl overflow-hidden hover:border-[#e864a8]/50 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between group"
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-[#6366F1] animate-pulse' : 'bg-slate-300'}`} />
-                <span>{proj.title}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                <div>
+                  <ProjectSimulationCanvas id={proj.id} />
 
-      {/* ======================================================================= */}
-      {/* 4. EXPANDABLE ALL-PROJECTS GRID                                         */}
-      {/* ======================================================================= */}
-      <AnimatePresence>
-        {showAllProjects && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.5, ease: 'easeInOut' }}
-            className="overflow-hidden mt-12 pt-8 border-t border-[#E5E7EB]"
-          >
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h3 className="text-2xl font-bold text-[#111827]">
-                  All Verified Systems ({PROJECTS.length})
-                </h3>
-                <p className="text-xs sm:text-sm text-[#4B5563] mt-1 font-normal">
-                  Complete architecture dossiers with test suite metrics, ROC curves, and verifiable source repositories.
-                </p>
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-8 h-8 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                          {getBadgeIcon(proj.id)}
+                        </span>
+                        <h3 className="font-sans font-extrabold text-lg text-white group-hover:text-[#ff9a45] transition-colors">
+                          {proj.title}
+                        </h3>
+                      </div>
+                      <ExternalLink className="w-4 h-4 text-[#71717a] group-hover:text-white transition-colors" />
+                    </div>
+
+                    <p className="text-xs text-[#b9b9c0] leading-relaxed line-clamp-2">{proj.tagline}</p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-5 pt-3 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-[11px] font-mono text-[#ff9a45] font-semibold">
+                    {proj.metrics[0]?.value || proj.categoryLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-white group-hover:text-[#e864a8] transition-colors">
+                    <span>Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* 2B. DOCUSHIELD FLAGSHIP SPOTLIGHT MODE */}
+        {selectedView === 'flagship' && (
+          <div className="fx-card-glow rounded-3xl p-6 sm:p-10 mb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <span className="inline-flex items-center gap-1.5 bg-[#4b1e0e] border border-[#e8602e] px-3 py-1 rounded-full text-xs font-bold text-[#ff9a45]">
+                <Trophy className="w-3.5 h-3.5" />
+                <span>SIH 2026 FLAGSHIP · SIH26188</span>
+              </span>
+              <h3 className="text-3xl sm:text-4xl font-extrabold text-white">{docushield.title}</h3>
+              <p className="text-sm sm:text-base text-[#b9b9c0] leading-relaxed">{docushield.summary}</p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button onClick={() => onOpenCaseStudy(docushield)} className="fx-btn-primary text-xs px-5 py-2.5">
+                  <span>View Full Architecture Brief</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <a
+                  href={docushield.repoUrl || undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="fx-btn-gradient text-xs px-5 py-2.5"
+                >
+                  <Code className="w-3.5 h-3.5" />
+                  <span>GitHub Repo</span>
+                </a>
               </div>
             </div>
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl overflow-hidden border border-white/15 bg-black">
+                <img src="/project_docushield_minimal.jpg" alt="DocuShield Forensics" className="w-full h-auto object-cover" />
+              </div>
+            </div>
+          </div>
+        )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {PROJECTS.map((project) => (
-                <motion.div
-                  key={project.id}
-                  whileHover={{ y: -6, scale: 1.01 }}
-                  onClick={() => onOpenCaseStudy(project)}
-                  className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs hover:shadow-xl hover:border-indigo-200 transition-all cursor-pointer overflow-hidden flex flex-col justify-between group"
-                >
-                  <div>
-                    {/* Card Image */}
-                    <div className="relative aspect-video bg-slate-900 overflow-hidden">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute top-3 left-3">
-                        <span className="text-[10px] font-mono font-bold bg-[#111827]/80 backdrop-blur-md text-white px-2.5 py-1 rounded-md border border-white/10">
-                          {project.categoryLabel}
-                        </span>
-                      </div>
-                    </div>
+        {/* 3. TWINKLING GRID BANNER */}
+        <div className="fx-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7">
+              <h4 className="font-sans font-extrabold text-2xl sm:text-3xl text-white">
+                <span className="fx-grad-text">6+</span> Production AI Repositories
+              </h4>
+              <p className="text-xs sm:text-sm text-[#b9b9c0] mt-2 leading-relaxed max-w-xl">
+                Every pipeline combines clean Python architecture, automated verification tests, mathematical validation, and cloud deployment.
+              </p>
+            </div>
 
-                    {/* Card Content */}
-                    <div className="p-6">
-                      <h4 className="text-xl font-bold text-[#111827] group-hover:text-[#6366F1] transition-colors flex items-center justify-between">
-                        <span>{project.title}</span>
-                        <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#6366F1] transition-colors" />
-                      </h4>
-
-                      <p className="text-xs text-[#4B5563] mt-2 line-clamp-2 leading-relaxed">
-                        {project.summary}
-                      </p>
-
-                      <div className="flex flex-wrap gap-1.5 mt-4">
-                        {project.tech.slice(0, 4).map((t) => (
-                          <span
-                            key={t}
-                            className="text-[10px] font-mono px-2 py-0.5 bg-slate-100 text-slate-700 rounded"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-6 pt-0">
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#111827] group-hover:text-[#6366F1] transition-colors">
-                      <span>View Architecture Dossier</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </motion.div>
+            {/* Right Twinkling Square Matrix with spotlight cursor glow */}
+            <div className="lg:col-span-5 grid grid-cols-8 gap-2">
+              {Array.from({ length: 24 }).map((_, i) => (
+                <div
+                  key={i}
+                  style={{ animationDelay: `${(i % 8) * 0.28}s` }}
+                  className="aspect-square rounded-md bg-gradient-to-br from-[#ff9a45]/60 via-[#e864a8]/45 to-[#8f6cf0]/55 animate-fx-tw"
+                />
               ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-2 mt-7 pt-6 border-t border-white/10">
+            {techPills.map((pill) => (
+              <span
+                key={pill}
+                className="px-3 py-1 rounded-full bg-black/70 border border-white/10 text-xs font-medium text-[#f5f5f7] hover:border-[#e864a8]/55 transition-colors"
+              >
+                {pill}
+              </span>
+            ))}
+          </div>
+
+          <div className="text-center mt-6">
+            <button
+              onClick={() => onOpenCaseStudy(docushield)}
+              className="fx-btn-primary text-xs px-5 py-2.5"
+            >
+              <span>Inspect Flagship Case Study</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 4. FULL-BLEED TRI-COLOR GRADIENT BAND WITH FIXED SINGLE-LINE TICKER */}
+      <div className="mt-20 fx-grad-surface text-[#0b0b0f] py-16 sm:py-20 px-5 sm:px-10 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-black/75 block mb-2">
+                — WHERE MY SYSTEMS RUN
+              </span>
+              <h3 className="font-sans font-extrabold text-3xl sm:text-5xl tracking-[-0.04em] leading-[1.04] text-[#0b0b0f] max-w-2xl">
+                Built for Production Engineering Teams.
+              </h3>
+            </div>
+
+            {/* Single-line clipped-safe ticker box */}
+            <div className="bg-black/90 text-white rounded-2xl px-5 py-3.5 border border-white/20 shadow-xl w-full sm:w-auto sm:min-w-[330px] shrink-0">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-[#ff9a45] mb-1">
+                VERIFIED FOCUS METRIC
+              </div>
+              <div className="h-7 overflow-hidden relative">
+                <div className="animate-fx-rup font-sans font-bold text-sm text-white">
+                  <div className="h-7 leading-7 flex items-center gap-2 whitespace-nowrap">
+                    <Zap className="w-3.5 h-3.5 text-[#ff9a45] shrink-0" />
+                    <span>Sub-42ms Inference Runtimes</span>
+                  </div>
+                  <div className="h-7 leading-7 flex items-center gap-2 whitespace-nowrap">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#e864a8] shrink-0" />
+                    <span>90+ Automated Test Suites</span>
+                  </div>
+                  <div className="h-7 leading-7 flex items-center gap-2 whitespace-nowrap">
+                    <Sparkles className="w-3.5 h-3.5 text-[#8f6cf0] shrink-0" />
+                    <span>Zero-Leakage Cross Validation</span>
+                  </div>
+                  <div className="h-7 leading-7 flex items-center gap-2 whitespace-nowrap">
+                    <Zap className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>Fault-Tolerant Fallback APIs</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {targetOutcomes.map((item, idx) => (
+              <div
+                key={item.role}
+                className="bg-white text-[#0b0b0f] rounded-2xl p-5 shadow-[0_20px_40px_rgba(0,0,0,0.16)] flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center">
+                      {item.icon}
+                    </div>
+                    <span className="font-mono text-[10px] font-bold text-slate-400">ROLE 0{idx + 1}</span>
+                  </div>
+                  <h4 className="font-sans font-extrabold text-lg text-[#0b0b0f]">{item.role}</h4>
+                  <div className="font-mono text-[10px] font-bold text-slate-500 mt-1">{item.stack}</div>
+                </div>
+                <p className="text-xs text-slate-700 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+                  {item.outcome}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Dual CTAs below white cards with spotlight cursor glow */}
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-10">
+            <a href="#skills" className="fx-btn-primary text-xs px-6 py-3">
+              <span>Inspect Technical Ecosystem</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+            <span className="text-xs font-mono uppercase tracking-widest text-black/75 font-bold">or</span>
+            <a href="#contact" className="fx-btn-gradient text-xs px-6 py-3">
+              <span>Contact Abhinav</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

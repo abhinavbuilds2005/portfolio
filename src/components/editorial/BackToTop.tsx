@@ -11,9 +11,9 @@ export const BackToTop: React.FC = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = totalHeight > 0 ? Math.round((window.scrollY / totalHeight) * 100) : 0;
       setScrollProgress(progress);
-      setVisible(window.scrollY > 300);
+      setVisible(window.scrollY > 360);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -26,26 +26,24 @@ export const BackToTop: React.FC = () => {
       {visible && (
         <motion.div
           key="back-to-top"
-          initial={{ opacity: 0, scale: 0.8, y: 10 }}
+          initial={{ opacity: 0, scale: 0.85, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 10 }}
+          exit={{ opacity: 0, scale: 0.85, y: 12 }}
           className="fixed bottom-6 right-6 z-40 group"
         >
-          {/* Scroll % tooltip on hover */}
-          <div className="absolute -top-7 right-0 font-mono text-[10px] bg-[#132532] text-white px-1.5 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-sm">
+          <div className="absolute -top-8 right-0 font-mono text-[10px] bg-[#0c0c0c] border border-white/15 text-[#f5f5f7] px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg">
             TOP · {scrollProgress}%
           </div>
 
           <button
             onClick={scrollToTop}
-            className="w-11 h-11 sm:w-12 sm:h-12 bg-[#315CFF] hover:bg-[#2047E5] text-white flex items-center justify-center rounded-none shadow-[3px_3px_0px_#132532] cursor-pointer transition-all duration-200 active:translate-x-[2px] active:translate-y-[2px] hover:-translate-y-0.5"
+            className="w-11 h-11 rounded-full bg-[#0e0e12] text-white flex items-center justify-center border border-white/20 hover:border-[#e864a8] shadow-[0_10px_30px_-8px_rgba(232,100,168,0.55)] cursor-pointer transition-all duration-200 hover:-translate-y-1 active:scale-95"
             aria-label="Scroll back to top"
           >
-            <ArrowUp className="w-5 h-5 text-white group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUp className="w-4 h-4 text-[#ff9a45] group-hover:-translate-y-0.5 transition-transform" />
           </button>
         </motion.div>
       )}
     </AnimatePresence>
   );
 };
-

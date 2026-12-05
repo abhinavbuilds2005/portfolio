@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Printer, ExternalLink, Mail, Phone, MapPin, CheckCircle2, Award, BookOpen, Briefcase, Code2 } from 'lucide-react';
-import { MagneticButton } from './MagneticButton';
+import { X, Download, Printer } from 'lucide-react';
 
 interface EditorialResumeModalProps {
   isOpen: boolean;
@@ -46,13 +45,13 @@ export const EditorialResumeModal: React.FC<EditorialResumeModalProps> = ({ isOp
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 20 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-4xl bg-white border border-[#132532]/20 shadow-2xl z-10 my-8 overflow-hidden flex flex-col max-h-[90vh]"
+          className="relative w-full max-w-4xl bg-white border border-white/15 rounded-2xl shadow-2xl z-10 my-8 overflow-hidden flex flex-col max-h-[90vh]"
         >
           {/* Top Control Bar */}
-          <div className="bg-[#FAF8F5] border-b border-[#132532]/12 px-6 py-4 flex items-center justify-between flex-wrap gap-3 flex-shrink-0">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#315CFF]" />
-              <span className="font-mono text-xs uppercase font-bold tracking-wider text-[#132532]">
+          <div className="bg-[#0b0b0f] border-b border-white/10 px-6 py-4 flex items-center justify-between flex-wrap gap-3 flex-shrink-0">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#e864a8]" />
+              <span className="font-mono text-xs uppercase font-bold tracking-wider text-white/90">
                 ABHINAV ANAND · OFFICIAL RÉSUMÉ (LATEST 2026 EDITION)
               </span>
             </div>
@@ -64,7 +63,7 @@ export const EditorialResumeModal: React.FC<EditorialResumeModalProps> = ({ isOp
                 download="Abhinav_Anand_Resume_AIML_Specialized.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-electric py-1.5 px-3.5 text-xs flex items-center gap-1.5 no-underline"
+                className="fx-btn-gradient py-1.5 px-4 text-xs flex items-center gap-1.5 no-underline rounded-full font-bold text-white"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>DOWNLOAD PDF</span>
@@ -73,7 +72,7 @@ export const EditorialResumeModal: React.FC<EditorialResumeModalProps> = ({ isOp
               {/* Print Button */}
               <button
                 onClick={() => window.print()}
-                className="btn-editorial-outline py-1.5 px-3 text-xs flex items-center gap-1.5 hidden sm:inline-flex cursor-pointer"
+                className="py-1.5 px-3.5 text-xs rounded-full border border-white/20 bg-white/[0.06] text-white/90 hover:bg-white/[0.12] transition-colors flex items-center gap-1.5 hidden sm:inline-flex cursor-pointer font-semibold"
                 title="Print Résumé"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -83,7 +82,7 @@ export const EditorialResumeModal: React.FC<EditorialResumeModalProps> = ({ isOp
               {/* Close Button */}
               <button
                 onClick={onClose}
-                className="p-1.5 text-[#132532]/60 hover:text-[#132532] hover:bg-[#132532]/10 transition-colors cursor-pointer"
+                className="p-1.5 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -289,15 +288,15 @@ export const EditorialResumeModal: React.FC<EditorialResumeModalProps> = ({ isOp
           </div>
 
           {/* Bottom Actions Footer */}
-          <div className="bg-[#FAF8F5] border-t border-[#132532]/12 px-6 py-4 flex items-center justify-between flex-wrap gap-4 flex-shrink-0">
-            <span className="font-mono text-xs text-[#132532]/60">
+          <div className="bg-[#0b0b0f] border-t border-white/10 px-6 py-4 flex items-center justify-between flex-wrap gap-4 flex-shrink-0">
+            <span className="font-mono text-xs text-white/60">
               Verified Candidate · Available for AI/ML Internships
             </span>
             <div className="flex items-center gap-3">
               <a
                 href="/Abhinav_Anand_Resume_AIML_Specialized.pdf"
                 download="Abhinav_Anand_Resume_AIML_Specialized.pdf"
-                className="btn-editorial-primary py-2 px-4 text-xs flex items-center gap-2 no-underline"
+                className="fx-btn-gradient py-2 px-4 text-xs flex items-center gap-2 no-underline rounded-full font-bold text-white"
               >
                 <Download className="w-3.5 h-3.5 text-white" />
                 <span>DOWNLOAD OFFICIAL PDF</span>

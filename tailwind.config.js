@@ -66,8 +66,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Plus Jakarta Sans', 'Space Grotesk', 'Inter', 'sans-serif'],
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Manrope', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {

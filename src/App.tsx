@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { MinimalNavbar } from './components/minimal/MinimalNavbar';
 import { MinimalHero } from './components/minimal/MinimalHero';
 import { TechStrip } from './components/minimal/TechStrip';
@@ -7,6 +7,7 @@ import { AboutSection } from './components/minimal/AboutSection';
 import { MinimalJourneyMap } from './components/minimal/MinimalJourneyMap';
 import { MinimalStack } from './components/minimal/MinimalStack';
 import { MinimalLeetCode } from './components/minimal/MinimalLeetCode';
+import { CapabilitiesBento } from './components/effects/CapabilitiesBento';
 import { ExperienceSection } from './components/minimal/ExperienceSection';
 import { CertificatesSection } from './components/minimal/CertificatesSection';
 import { ContactSection } from './components/minimal/ContactSection';
@@ -14,15 +15,37 @@ import { MinimalFooter } from './components/minimal/MinimalFooter';
 import { ScrollProgressBar } from './components/editorial/ScrollProgressBar';
 import { CustomCursor } from './components/editorial/CustomCursor';
 import { BackToTop } from './components/editorial/BackToTop';
-import { EditorialCaseStudyModal } from './components/editorial/EditorialCaseStudyModal';
-import { EditorialResumeModal } from './components/editorial/EditorialResumeModal';
-import { EditorialTerminalModal } from './components/editorial/EditorialTerminalModal';
 import { Project } from './lib/types';
+
+const EditorialCaseStudyModal = lazy(() =>
+  import('./components/editorial/EditorialCaseStudyModal').then((m) => ({
+    default: m.EditorialCaseStudyModal,
+  }))
+);
+const EditorialResumeModal = lazy(() =>
+  import('./components/editorial/EditorialResumeModal').then((m) => ({
+    default: m.EditorialResumeModal,
+  }))
+);
+const EditorialTerminalModal = lazy(() =>
+  import('./components/editorial/EditorialTerminalModal').then((m) => ({
+    default: m.EditorialTerminalModal,
+  }))
+);
 
 export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<Project | null>(null);
+
+  // Dismiss critical splash overlay reliably on React mount
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const splash = document.getElementById('initial-splash');
+      if (splash) splash.classList.add('splash-hidden');
+    }, 280);
+    return () => clearTimeout(t);
+  }, []);
 
   // Global developer keyboard shortcuts (Ctrl+` or Ctrl+T to open terminal)
   useEffect(() => {
@@ -42,7 +65,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#111827] selection:bg-[#6366F1] selection:text-white font-sans relative antialiased">
+    <div className="min-h-screen bg-black text-[#f5f5f7] selection:bg-[#e864a8] selection:text-white font-sans relative antialiased">
       {/* Top Viewport Scroll Progress Indicator */}
       <ScrollProgressBar />
 
@@ -78,6 +101,9 @@ export function App() {
         {/* Section 6: LeetCode & Algorithmic Rigor Telemetry */}
         <MinimalLeetCode />
 
+        {/* Section 6B: Animated Engineering Perks Bento Grid */}
+        <CapabilitiesBento />
+
         {/* Section 7: Experience & Achievements */}
         <ExperienceSection />
 
@@ -99,22 +125,24 @@ export function App() {
       {/* ======================================================================= */}
 
       {/* Deep Architecture Case Study Modal */}
-      <EditorialCaseStudyModal
-        project={selectedCaseStudy}
-        onClose={() => setSelectedCaseStudy(null)}
-      />
+      <Suspense fallback={null}>
+        <EditorialCaseStudyModal
+          project={selectedCaseStudy}
+          onClose={() => setSelectedCaseStudy(null)}
+        />
 
-      {/* Official Latest Résumé Dossier Modal */}
-      <EditorialResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+        {/* Official Latest Résumé Dossier Modal */}
+        <EditorialResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+        />
 
-      {/* Developer Terminal Modal (Ctrl+` or Ctrl+T) */}
-      <EditorialTerminalModal
-        isOpen={isTerminalOpen}
-        onClose={() => setIsTerminalOpen(false)}
-      />
+        {/* Developer Terminal Modal (Ctrl+` or Ctrl+T) */}
+        <EditorialTerminalModal
+          isOpen={isTerminalOpen}
+          onClose={() => setIsTerminalOpen(false)}
+        />
+      </Suspense>
     </div>
   );
 }

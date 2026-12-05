@@ -10,13 +10,11 @@ export const ScrollProgressBar: React.FC = () => {
   });
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-[3px] pointer-events-none bg-transparent">
-      {/* Background track (transparent) */}
+    <div className="fixed top-0 left-0 right-0 z-[60] h-[2.5px] pointer-events-none bg-transparent">
       <motion.div
-        className="h-full origin-left bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] shadow-[0_0_8px_rgba(99,102,241,0.6)]"
+        className="h-full origin-left bg-gradient-to-r from-[#ff9a45] via-[#e864a8] to-[#8f6cf0] shadow-[0_0_12px_rgba(232,100,168,0.75)]"
         style={{ scaleX }}
       />
     </div>
   );
 };
-

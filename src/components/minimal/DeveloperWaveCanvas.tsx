@@ -71,13 +71,23 @@ export const DeveloperWaveCanvas: React.FC = () => {
 
           const y = yBase - elevation;
 
-          // Determine dot color based on height & depth
-          const alpha = 0.25 + (1 - progress) * 0.65;
-          const isHigh = elevation > 8;
-          
-          ctx.fillStyle = isHigh 
-            ? `rgba(168, 85, 247, ${alpha})` // Electric Purple
-            : `rgba(99, 102, 241, ${alpha * 0.8})`; // Indigo
+          // Determine dot color based on height & column gradient (#ff9a45 -> #e864a8 -> #8f6cf0)
+          const alpha = 0.3 + (1 - progress) * 0.65;
+          const isHigh = elevation > 7;
+
+          if (colProgress < 0.33) {
+            ctx.fillStyle = isHigh
+              ? `rgba(255, 154, 69, ${alpha})` // Amber-Orange crest
+              : `rgba(255, 138, 61, ${alpha * 0.6})`;
+          } else if (colProgress < 0.66) {
+            ctx.fillStyle = isHigh
+              ? `rgba(232, 100, 168, ${alpha})` // Hot Pink-Magenta crest
+              : `rgba(232, 100, 168, ${alpha * 0.58})`;
+          } else {
+            ctx.fillStyle = isHigh
+              ? `rgba(143, 108, 240, ${alpha})` // Electric Violet crest
+              : `rgba(143, 108, 240, ${alpha * 0.62})`;
+          }
 
           // Draw small dots
           const dotSize = 1.2 + progress * 0.8;
@@ -102,8 +112,8 @@ export const DeveloperWaveCanvas: React.FC = () => {
 
   return (
     <div className="w-full h-32 sm:h-36 relative overflow-hidden my-2 flex items-center justify-center group cursor-crosshair">
-      {/* Background ambient purple glow */}
-      <div className="absolute inset-0 bg-radial from-[#6366F1]/20 via-transparent to-transparent pointer-events-none" />
+      {/* Background ambient tri-color glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,100,168,0.16),rgba(143,108,240,0.06),transparent)] pointer-events-none" />
       <canvas
         ref={canvasRef}
         width={340}

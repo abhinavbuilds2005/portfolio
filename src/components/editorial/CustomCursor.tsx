@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
+/**
+ * Clean Cursor Ring Reticle + subtle ambient glow halo.
+ * Preserves crisp system pointer while adding reactive circle feedback (without distracting dots).
+ */
 export const CustomCursor: React.FC = () => {
   const [pos, setPos] = useState({ x: -100, y: -100 });
   const [isHovering, setIsHovering] = useState(false);
@@ -8,15 +12,12 @@ export const CustomCursor: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Only enable custom cursor for fine pointers (desktop mouse)
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-    if (!isFinePointer) return;
-
-    setIsVisible(true);
-    document.body.classList.add('custom-cursor-active');
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    if (isTouch) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       setPos({ x: e.clientX, y: e.clientY });
+      if (!isVisible) setIsVisible(true);
     };
 
     const handleMouseDown = () => setIsClicking(true);
@@ -27,11 +28,7 @@ export const CustomCursor: React.FC = () => {
       if (
         target.closest('a') ||
         target.closest('button') ||
-        target.closest('[role="button"]') ||
-        target.closest('input') ||
-        target.closest('textarea') ||
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON'
+        target.closest('[role="button"]')
       ) {
         setIsHovering(true);
       } else {
@@ -39,52 +36,42 @@ export const CustomCursor: React.FC = () => {
       }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
     window.addEventListener('mouseover', handleMouseOver);
 
     return () => {
-      document.body.classList.remove('custom-cursor-active');
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
       window.removeEventListener('mouseover', handleMouseOver);
     };
-  }, []);
+  }, [isVisible]);
 
   if (!isVisible) return null;
 
   return (
     <>
-      {/* Central Solid Dot */}
+      {/* Trailing Hollow Circle Ring for desktop viewports */}
       <motion.div
-        className="fixed top-0 left-0 w-2.5 h-2.5 bg-[#6366F1] rounded-full pointer-events-none z-[9999]"
-        style={{
-          transform: `translate3d(${pos.x - 5}px, ${pos.y - 5}px, 0)`,
-        }}
-      />
-
-      {/* Trailing Ring with Magnetic Expansion on Hover */}
-      <motion.div
-        className="fixed top-0 left-0 rounded-full border border-[#6366F1] pointer-events-none z-[9998]"
+        className="fixed top-0 left-0 rounded-full border pointer-events-none z-[9998]"
         animate={{
-          x: pos.x - (isHovering ? 20 : 12),
-          y: pos.y - (isHovering ? 20 : 12),
-          width: isHovering ? 40 : 24,
-          height: isHovering ? 40 : 24,
-          backgroundColor: isHovering ? 'rgba(99, 102, 241, 0.14)' : 'rgba(99, 102, 241, 0)',
-          borderColor: isHovering ? '#6366F1' : 'rgba(99, 102, 241, 0.45)',
-          scale: isClicking ? 0.85 : 1,
+          x: pos.x - (isHovering ? 22 : 16),
+          y: pos.y - (isHovering ? 22 : 16),
+          width: isHovering ? 44 : 32,
+          height: isHovering ? 44 : 32,
+          backgroundColor: isHovering ? 'rgba(232, 100, 168, 0.12)' : 'rgba(255, 255, 255, 0)',
+          borderColor: isHovering ? 'rgba(255, 154, 69, 0.85)' : 'rgba(255, 255, 255, 0.36)',
+          scale: isClicking ? 0.82 : 1,
         }}
         transition={{
           type: 'spring',
-          damping: 28,
-          stiffness: 350,
-          mass: 0.4,
+          damping: 26,
+          stiffness: 320,
+          mass: 0.45,
         }}
       />
     </>
   );
 };
-

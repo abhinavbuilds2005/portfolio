@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Terminal as TerminalIcon, CornerDownLeft, Maximize2, Minimize2 } from 'lucide-react';
+import { X, Terminal as TerminalIcon, CornerDownLeft } from 'lucide-react';
 import { PROJECTS } from '../../data/projects';
 
 interface EditorialTerminalModalProps {
@@ -31,7 +31,6 @@ export const EditorialTerminalModal: React.FC<EditorialTerminalModalProps> = ({
       ),
     },
   ]);
-  const [historyIndex, setHistoryIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -82,7 +81,7 @@ export const EditorialTerminalModal: React.FC<EditorialTerminalModalProps> = ({
               <div><span className="text-[#F0784B] font-bold">metrics</span> — Production engineering invariants</div>
               <div><span className="text-[#F0784B] font-bold">tamper-check</span> — Run DocuShield ELA test</div>
               <div><span className="text-[#F0784B] font-bold">whoami</span> — Profile & credentials</div>
-              <div><span className="text-[#F0784B] font-bold">contact</span> — Email, phone, GitHub, LinkedIn</div>
+              <div><span className="text-[#F0784B] font-bold">contact</span> — Email, location, GitHub, LinkedIn, Instagram</div>
               <div><span className="text-[#F0784B] font-bold">clear</span> — Wipe terminal screen</div>
             </div>
           </div>

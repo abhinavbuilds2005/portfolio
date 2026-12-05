@@ -1,8 +1,24 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, Mail, Instagram, Layers, Rocket, Trophy, Code2, Sparkles } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  Instagram,
+  Code2,
+  Layers,
+  Rocket,
+  Trophy,
+  Terminal,
+  ArrowDown,
+  Cpu,
+  Eye,
+  Zap,
+  Sparkles,
+} from 'lucide-react';
 import { DeveloperWaveCanvas } from './DeveloperWaveCanvas';
-import { BackgroundDottedWaves } from './BackgroundDottedWaves';
+import { PlasmaHorizonCanvas } from '../effects/PlasmaHorizonCanvas';
 import { TypewriterRole } from '../shared/TypewriterRole';
 import { MagneticButton } from '../editorial/MagneticButton';
 import { AnimatedNumber } from '../shared/AnimatedNumber';
@@ -12,7 +28,10 @@ interface MinimalHeroProps {
   onOpenResume?: () => void;
 }
 
-export const MinimalHero: React.FC<MinimalHeroProps> = ({ onViewProjects }) => {
+export const MinimalHero: React.FC<MinimalHeroProps> = ({
+  onViewProjects,
+  onOpenResume,
+}) => {
   const scrollToProjects = () => {
     if (onViewProjects) {
       onViewProjects();
@@ -22,14 +41,15 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({ onViewProjects }) => {
     }
   };
 
-  // 3D Spatial Mouse Parallax Tilt Physics for Hero Dashboard
+  // 3D Spatial Mouse Parallax Tilt Physics for Hero Showcase
+  const heroStageRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
   const springConfig = { stiffness: 140, damping: 18, mass: 0.2 };
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), springConfig);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), springConfig);
   const glareX = useTransform(mouseX, [-0.5, 0.5], ['0%', '100%']);
   const glareY = useTransform(mouseY, [-0.5, 0.5], ['0%', '100%']);
 
@@ -48,295 +68,291 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({ onViewProjects }) => {
   };
 
   return (
-    <section id="home" className="relative min-h-[92vh] pt-32 sm:pt-36 pb-16 px-6 sm:px-10 max-w-7xl mx-auto flex flex-col justify-center">
-      {/* Background Subtle Dotted Waves Graphics */}
-      <BackgroundDottedWaves />
+    <section
+      id="home"
+      className="relative pt-24 sm:pt-28 pb-16 px-5 sm:px-10 overflow-hidden bg-black"
+    >
+      {/* Subtle Fractal Noise Texture */}
+      <div className="absolute inset-0 fx-noise opacity-[0.04] pointer-events-none" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        {/* ======================================================================= */}
-        {/* LEFT COLUMN: HERO HEADLINE, BIO, CTAs, SOCIALS (Cols 1-7)               */}
-        {/* ======================================================================= */}
-        <div className="lg:col-span-7 max-w-2xl">
-          {/* Availability Status Badge */}
+      {/* =================================================================== */}
+      {/* FIRST 100VH STAGE: CENTERED DISPLAY H1 + INTERACTIVE PINK HORIZON   */}
+      {/* =================================================================== */}
+      <div
+        ref={heroStageRef}
+        className="min-h-[86vh] flex flex-col items-center justify-center relative"
+      >
+        {/* Ambient Twinkling Micro-Stars */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          {[
+            { top: '12%', left: '14%', delay: '0s' },
+            { top: '20%', left: '84%', delay: '0.7s' },
+            { top: '40%', left: '10%', delay: '1.3s' },
+            { top: '16%', left: '66%', delay: '1.9s' },
+            { top: '44%', left: '88%', delay: '0.4s' },
+            { top: '30%', left: '28%', delay: '2.2s' },
+          ].map((star, idx) => (
+            <span
+              key={idx}
+              style={{ top: star.top, left: star.left, animationDelay: star.delay }}
+              className="absolute w-1 h-1 rounded-full bg-white animate-fx-tw"
+            />
+          ))}
+        </div>
+
+        {/* Interactive Canvas Glowing Pink Neon Horizon Circle + Cursor Wave Effect */}
+        <PlasmaHorizonCanvas sectionRef={heroStageRef} />
+
+        <div className="max-w-4xl mx-auto text-center relative z-10 py-6">
+          {/* Clean Orange Eyebrow (eyebrow pill) */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-xs font-medium mb-6 shadow-xs hover:border-emerald-300 transition-colors"
+            transition={{ duration: 0.45 }}
+            className="mb-4"
           >
-            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-            <span>Available for Internships 2026/27</span>
+            <span className="font-sans font-bold text-[13px] sm:text-[15px] tracking-wide text-[#ff8a3d]">
+              Abhinav Anand · AI/ML &amp; Computer Vision Portfolio
+            </span>
           </motion.div>
 
-          {/* Large Bold Headline */}
+          {/* 2-Line Display H1 + Single-Line Tri-Color Gradient Role */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.55, delay: 0.08 }}
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#111827] tracking-tight leading-none">
-              Hi, I'm
-            </h1>
-            <div className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-[#111827] tracking-tight leading-[1.08] mt-1 font-sans">
+            <h1 className="font-sans font-extrabold text-[#f5f5f7] tracking-[-0.04em] leading-[1.02] text-[42px] sm:text-[64px] lg:text-[78px] [text-wrap:balance]">
               Abhinav Anand
-            </div>
-            {/* Pure Engineering Job Roles Typewriter */}
-            <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#1F2937] tracking-tight mt-3 min-h-[44px] flex items-center">
-              <TypewriterRole
-                phrases={[
-                  'AI/ML Engineer',
-                  'Machine Learning Engineer',
-                  'AI Engineer',
-                  'Computer Vision Engineer',
-                  'Deep Learning Engineer',
-                  'Applied AI Engineer',
-                  'MLOps Engineer',
-                ]}
-                typingSpeed={60}
-                deletingSpeed={30}
-                pauseDuration={2200}
-                className="text-[#1F2937] font-semibold"
-                cursorClassName="bg-[#6366F1] w-[3px]"
-              />
-            </div>
+              <span className="block mt-1.5 min-h-[1.18em] text-[28px] sm:text-[46px] lg:text-[58px] sm:whitespace-nowrap">
+                <TypewriterRole
+                  phrases={[
+                    'AI/ML Engineer',
+                    'Machine Learning Engineer',
+                    'Computer Vision Engineer',
+                    'Applied AI Engineer',
+                    'Deep Learning Engineer',
+                    'MLOps Engineer',
+                  ]}
+                  typingSpeed={58}
+                  deletingSpeed={28}
+                  pauseDuration={2100}
+                  className="fx-grad-text font-extrabold"
+                  cursorClassName="bg-[#ff9a45] w-[3px]"
+                />
+              </span>
+            </h1>
           </motion.div>
 
-          {/* Short Professional Introduction */}
+          {/* Muted High-Contrast Bio */}
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-sm sm:text-base text-[#4B5563] mt-6 leading-relaxed max-w-xl font-normal"
+            transition={{ duration: 0.55, delay: 0.14 }}
+            className="text-[16px] sm:text-[19px] text-[#b9b9c0] max-w-2xl mx-auto mt-5 leading-[1.55] font-medium"
           >
-            B.Tech CSE (AIML) student at LPU, building real-world AI systems that solve meaningful problems. I work at the intersection of Machine Learning, Computer Vision and Generative AI.
+            Most AI stays trapped in notebooks. I build multimodal document forensics, predictive ML pipelines, and{' '}
+            <strong className="text-white font-semibold">sub-42ms production systems.</strong>
           </motion.p>
 
-          {/* Action CTA Buttons with Magnetic Spring Interaction */}
+          {/* Dual CTAs with Embedded Coral-Pink Circle Badges (`↗`) */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-4 mt-8"
+            transition={{ duration: 0.55, delay: 0.22 }}
+            className="flex flex-wrap items-center justify-center gap-4 mt-8"
           >
-            <MagneticButton strength={0.3}>
+            <MagneticButton strength={0.28}>
               <button
                 onClick={scrollToProjects}
-                className="inline-flex items-center gap-2 bg-[#111827] text-white hover:bg-[#1F2937] active:scale-95 px-6 py-3.5 rounded-full text-sm font-semibold tracking-wide shadow-sm hover:shadow-md transition-all cursor-pointer group"
+                className="fx-btn-primary pl-6 pr-2.5 py-2 group"
               >
-                <span>View Projects</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <span>Explore Deployed Work</span>
+                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ff9a45] to-[#e864a8] text-white flex items-center justify-center shadow-md group-hover:rotate-12 transition-transform">
+                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                </span>
               </button>
             </MagneticButton>
 
-            <MagneticButton strength={0.3}>
-              <a
-                href="https://github.com/abhinavbuilds2005"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-[#111827] border border-[#E5E7EB] hover:bg-slate-50 hover:border-slate-300 active:scale-95 px-5 py-3.5 rounded-full text-sm font-semibold tracking-wide shadow-xs transition-all cursor-pointer"
+            <span className="text-xs font-mono uppercase tracking-widest text-[#b9b9c0] px-1">
+              or
+            </span>
+
+            <MagneticButton strength={0.28}>
+              <button
+                onClick={onOpenResume}
+                className="fx-btn-gradient pl-6 pr-2.5 py-2 group"
               >
-                <Github className="w-4 h-4" />
-                <span>GitHub</span>
-              </a>
+                <span>Inspect Résumé</span>
+                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ff9a45] to-[#e864a8] text-white flex items-center justify-center shadow-md group-hover:rotate-12 transition-transform">
+                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                </span>
+              </button>
             </MagneticButton>
           </motion.div>
 
-          {/* Social Links Row */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex items-center gap-4 mt-8 pt-4"
-          >
-            <a
-              href="https://www.linkedin.com/in/abhinav-anand-865926300"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#4B5563] hover:text-[#111827] transition-transform hover:-translate-y-0.5 p-1"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
-            <a
-              href="https://github.com/abhinavbuilds2005"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#4B5563] hover:text-[#111827] transition-transform hover:-translate-y-0.5 p-1"
-              aria-label="GitHub"
-            >
-              <Github className="w-4 h-4" />
-            </a>
-            <a
-              href="https://www.instagram.com/cse.abhinav/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#4B5563] hover:text-[#E1306C] transition-transform hover:-translate-y-0.5 p-1"
-              aria-label="Instagram"
-            >
-              <Instagram className="w-4 h-4" />
-            </a>
-            <a
-              href="mailto:abhinavanand9996@gmail.com"
-              className="text-[#4B5563] hover:text-[#111827] transition-transform hover:-translate-y-0.5 p-1"
-              aria-label="Email"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
-          </motion.div>
+          {/* Subtle Vertical Microcopy Ticker (`animate-fx-rup`) */}
+          <div className="mt-6 h-5 overflow-hidden text-xs font-medium text-[#b9b9c0]/90">
+            <div className="animate-fx-rup">
+              <div className="h-5 leading-5">90 automated forensic tests passing</div>
+              <div className="h-5 leading-5">Smart India Hackathon &apos;26 national qualifier</div>
+              <div className="h-5 leading-5">Available for 2026/27 AI/ML internships</div>
+              <div className="h-5 leading-5">Ctrl + ` launches interactive developer shell</div>
+            </div>
+          </div>
+
+          {/* 3-Column Trust Strip floating cleanly inside the Pink Horizon Glow */}
+          <div className="grid grid-cols-3 gap-4 sm:gap-10 max-w-2xl mx-auto mt-8 pt-6 text-center">
+            <div>
+              <div className="font-sans font-extrabold text-xl sm:text-2xl text-white">
+                <AnimatedNumber value={6} duration={450} suffix="+" />
+              </div>
+              <div className="text-[11px] sm:text-xs text-[#b9b9c0] mt-0.5">Deployed AI Systems</div>
+            </div>
+            <div>
+              <div className="font-sans font-extrabold text-xl sm:text-2xl fx-grad-text">SIH &apos;26</div>
+              <div className="text-[11px] sm:text-xs text-[#b9b9c0] mt-0.5">National Qualifier</div>
+            </div>
+            <div>
+              <div className="font-sans font-extrabold text-xl sm:text-2xl text-white">
+                &lt;<AnimatedNumber value={42} duration={450} suffix="ms" />
+              </div>
+              <div className="text-[11px] sm:text-xs text-[#b9b9c0] mt-0.5">FastAPI Latency</div>
+            </div>
+          </div>
+
+          {/* Social Row */}
+          <div className="flex items-center justify-center gap-5 mt-5">
+            {[
+              { href: 'https://www.linkedin.com/in/abhinav-anand-865926300', label: 'LinkedIn', icon: <Linkedin className="w-4 h-4" />, hover: 'hover:text-white', ext: true },
+              { href: 'https://github.com/abhinavbuilds2005', label: 'GitHub', icon: <Github className="w-4 h-4" />, hover: 'hover:text-white', ext: true },
+              { href: 'https://www.instagram.com/cse.abhinav/', label: 'Instagram', icon: <Instagram className="w-4 h-4" />, hover: 'hover:text-[#e864a8]', ext: true },
+              { href: 'mailto:abhinavanand9996@gmail.com', label: 'Email', icon: <Mail className="w-4 h-4" />, hover: 'hover:text-[#ff9a45]', ext: false },
+            ].map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target={s.ext ? '_blank' : undefined}
+                rel={s.ext ? 'noopener noreferrer' : undefined}
+                className={`text-[#b9b9c0] ${s.hover} transition-transform hover:-translate-y-0.5 p-1`}
+                aria-label={s.label}
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* =================================================================== */}
+      {/* SECOND FOLD SHOWCASE CARD WITH FLOATING ORBITING 3D BADGES (00:10)  */}
+      {/* =================================================================== */}
+      <div
+        ref={cardRef}
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
+        className="mt-10 sm:mt-16 max-w-4xl mx-auto relative perspective-[1400px] z-10"
+      >
+        {/* 4 Floating 3D Glowing Tech Badges around the Console (floating telemetry badges) */}
+        <div
+          style={{ animationDelay: '0s' }}
+          className="hidden md:flex absolute -left-8 top-10 z-20 w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ff9a45] to-[#e864a8] p-0.5 shadow-[0_16px_40px_rgba(255,154,69,0.45)] -rotate-12 animate-fx-bob pointer-events-none"
+        >
+          <div className="w-full h-full rounded-[14px] bg-[#0b0b0f]/90 flex flex-col items-center justify-center gap-0.5">
+            <Cpu className="w-5 h-5 text-[#ff9a45]" />
+            <span className="font-mono text-[9px] font-bold text-white">PyTorch</span>
+          </div>
         </div>
 
-        {/* ======================================================================= */}
-        {/* RIGHT COLUMN: 3D AA IDENTITY & DARK DEVELOPER DASHBOARD (Cols 8-12)     */}
-        {/* ======================================================================= */}
-        <div 
-          ref={cardRef}
-          onMouseMove={handleHeroMouseMove}
-          onMouseLeave={handleHeroMouseLeave}
-          className="lg:col-span-5 relative flex items-center justify-center lg:justify-end perspective-[1200px]"
+        <div
+          style={{ animationDelay: '0.8s' }}
+          className="hidden md:flex absolute -right-7 top-6 z-20 w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8f6cf0] to-[#e864a8] p-0.5 shadow-[0_16px_40px_rgba(143,108,240,0.45)] rotate-12 animate-fx-bob pointer-events-none"
         >
-          {/* Spatial 3D Container with spring-driven mouse parallax */}
-          <motion.div 
-            style={{ 
-              rotateX, 
-              rotateY, 
-              transformStyle: 'preserve-3d' 
-            }}
-            className="relative w-full max-w-[520px] flex items-center justify-end transition-shadow duration-300"
-          >
+          <div className="w-full h-full rounded-[14px] bg-[#0b0b0f]/90 flex flex-col items-center justify-center gap-0.5">
+            <Eye className="w-5 h-5 text-[#8f6cf0]" />
+            <span className="font-mono text-[9px] font-bold text-white">OpenCV</span>
+          </div>
+        </div>
 
-            {/* 1. Refined 3D AA Identity Element (Floating Glass Monogram with Orbital Levitation) */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ 
-                opacity: 1, 
-                scale: 1, 
-                y: [0, -8, 0],
-                rotate: [-6, -4, -6],
-              }}
-              transition={{ 
-                y: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
-                rotate: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
-                opacity: { duration: 0.8 },
-                scale: { duration: 0.8 }
-              }}
-              style={{ transform: 'translateZ(60px)' }}
-              className="absolute -left-10 sm:-left-16 top-1/2 -translate-y-1/2 z-20 pointer-events-none sm:pointer-events-auto"
-            >
-              {/* Purple Orbital Elliptical Ring revolving in 360 degrees */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-                className="absolute -inset-8 border border-[#8B5CF6]/35 rounded-[100%] w-56 h-36 pointer-events-none"
-              >
-                {/* Glowing Orbital Particle Bead */}
-                <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#8B5CF6] shadow-[0_0_12px_#8B5CF6]" />
-              </motion.div>
+        <div
+          style={{ animationDelay: '1.5s' }}
+          className="hidden md:flex absolute -left-6 bottom-12 z-20 px-3.5 py-2 rounded-xl bg-[#0e0e12]/95 border border-[#e864a8]/45 shadow-[0_12px_32px_rgba(232,100,168,0.4)] rotate-6 animate-fx-bob items-center gap-2 pointer-events-none"
+        >
+          <Zap className="w-4 h-4 text-emerald-400" />
+          <span className="font-mono text-[10px] font-bold text-white">FastAPI &lt;42ms</span>
+        </div>
 
-              {/* Stacked Shadow Card (Underneath) */}
-              <div className="absolute inset-0 translate-x-3 translate-y-3 bg-white/40 backdrop-blur-md border border-white/60 rounded-3xl -z-10" />
+        <div
+          style={{ animationDelay: '2.1s' }}
+          className="hidden md:flex absolute -right-6 bottom-14 z-20 px-3.5 py-2 rounded-xl bg-[#0e0e12]/95 border border-[#ff9a45]/45 shadow-[0_12px_32px_rgba(255,154,69,0.4)] -rotate-6 animate-fx-bob items-center gap-2 pointer-events-none"
+        >
+          <Sparkles className="w-4 h-4 text-[#ff9a45]" />
+          <span className="font-mono text-[10px] font-bold text-white">Groq Llama 3</span>
+        </div>
 
-              {/* Main 3D Glass Squircle Card */}
-              <div className="w-36 h-36 sm:w-40 sm:h-40 bg-gradient-to-br from-white/95 via-white/80 to-white/65 backdrop-blur-xl border border-white/90 rounded-3xl shadow-[0_25px_50px_-10px_rgba(0,0,0,0.12)] flex items-center justify-center relative overflow-hidden group hover:rotate-0 transition-transform duration-500">
-                {/* Subtle Inner Glass Refraction Highlight */}
-                <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/60 to-transparent pointer-events-none" />
-                
-                {/* AA Monogram */}
-                <span className="font-sans font-black text-3xl sm:text-4xl text-[#111827] tracking-tight">
-                  AA
+        <motion.div
+          style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+          className="fx-card-glow rounded-3xl p-5 sm:p-8 relative overflow-hidden group"
+        >
+          <motion.div
+            className="absolute -inset-full bg-gradient-to-r from-transparent via-white/[0.04] to-transparent pointer-events-none rotate-45"
+            style={{ left: glareX, top: glareY }}
+          />
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div className="flex items-center gap-2.5">
+              <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#ff9a45] via-[#e864a8] to-[#8f6cf0] flex items-center justify-center font-sans font-extrabold text-xs text-black">
+                AA
+              </span>
+              <div>
+                <span className="text-xs font-bold text-white block leading-none">
+                  Abhinav Neural Telemetry Console
+                </span>
+                <span className="text-[10px] font-mono text-[#b9b9c0]">
+                  Interactive 256-node tensor wave · Hover cursor to disturb terrain
                 </span>
               </div>
-            </motion.div>
+            </div>
 
-            {/* 2. Floating Dark Developer Dashboard */}
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              style={{ transform: 'translateZ(20px)' }}
-              className="w-full sm:max-w-[410px] ml-auto bg-[#0F1422] text-white rounded-2xl border border-white/10 shadow-[0_25px_60px_-15px_rgba(15,23,42,0.4)] p-5 relative z-10 overflow-hidden group"
+            <div className="inline-flex items-center gap-1.5 bg-emerald-950/70 border border-emerald-500/30 px-2.5 py-1 rounded-full text-[11px] text-emerald-400 font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+              <span>Production Live</span>
+            </div>
+          </div>
+
+          <div className="my-2">
+            <DeveloperWaveCanvas />
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10 text-center">
+            {[
+              { icon: <Code2 className="w-3.5 h-3.5 text-[#ff9a45] mb-1" />, val: <AnimatedNumber value={90} suffix=" Tests" />, sub: '100% Pass Suite' },
+              { icon: <Layers className="w-3.5 h-3.5 text-[#e864a8] mb-1" />, val: <AnimatedNumber value={25} suffix="+" />, sub: 'AI / ML Toolchain' },
+              { icon: <Rocket className="w-3.5 h-3.5 text-[#8f6cf0] mb-1" />, val: <AnimatedNumber value={5} suffix=" Modes" />, sub: 'Multimodal Forensics' },
+              { icon: <Trophy className="w-3.5 h-3.5 text-amber-400 mb-1" />, val: '5★ Gold', sub: 'HackerRank SQL' },
+            ].map((m, i) => (
+              <div key={m.sub} className={`flex flex-col items-center ${i > 0 ? 'sm:border-l border-white/10' : ''}`}>
+                {m.icon}
+                <div className="font-sans font-bold text-sm text-white">{m.val}</div>
+                <div className="text-[10px] text-[#b9b9c0]">{m.sub}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
+            <a
+              href="#journey"
+              className="inline-flex items-center gap-1.5 text-[#ff9a45] hover:text-[#e864a8] font-semibold transition-colors"
             >
-              {/* Dynamic Specular Hover Highlight */}
-              <motion.div 
-                className="absolute -inset-full bg-gradient-to-r from-transparent via-white/[0.04] to-transparent pointer-events-none rotate-45"
-                style={{ left: glareX, top: glareY }}
-              />
-
-              {/* Top Bar: Monogram & Online Status */}
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <div className="flex items-center gap-2">
-                  <span className="font-sans font-black text-xs text-white bg-white/10 px-1.5 py-0.5 rounded">
-                    AA
-                  </span>
-                  <span className="text-xs font-medium text-slate-300">
-                    Developer Profile
-                  </span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full text-[10px] text-emerald-400 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Online</span>
-                </div>
-              </div>
-
-              {/* Interactive Glowing Waveform Terrain with mouse ripple disturbance */}
-              <DeveloperWaveCanvas />
-
-              {/* Bottom Genuine Statistics Grid with Animated Numeric Roll-up (4 Columns) */}
-              <div className="grid grid-cols-4 gap-2 pt-3 border-t border-white/10 text-center">
-                {/* Metric 1: Projects */}
-                <div className="flex flex-col items-center">
-                  <div className="text-slate-400 mb-1">
-                    <Code2 className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="font-sans font-bold text-sm sm:text-base text-white">
-                    <AnimatedNumber value={6} suffix="+" />
-                  </div>
-                  <div className="text-[10px] text-slate-400 font-medium mt-0.5">
-                    Projects
-                  </div>
-                </div>
-
-                {/* Metric 2: Tech Stack */}
-                <div className="flex flex-col items-center border-l border-white/5">
-                  <div className="text-slate-400 mb-1">
-                    <Layers className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="font-sans font-bold text-sm sm:text-base text-white">
-                    <AnimatedNumber value={10} suffix="+" />
-                  </div>
-                  <div className="text-[10px] text-slate-400 font-medium mt-0.5">
-                    Tech Stack
-                  </div>
-                </div>
-
-                {/* Metric 3: Hackathons */}
-                <div className="flex flex-col items-center border-l border-white/5">
-                  <div className="text-slate-400 mb-1">
-                    <Rocket className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="font-sans font-bold text-sm sm:text-base text-white">
-                    <AnimatedNumber value={2} />
-                  </div>
-                  <div className="text-[10px] text-slate-400 font-medium mt-0.5">
-                    Hackathons
-                  </div>
-                </div>
-
-                {/* Metric 4: SIH Target */}
-                <div className="flex flex-col items-center border-l border-white/5">
-                  <div className="text-slate-400 mb-1">
-                    <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                  </div>
-                  <div className="font-sans font-bold text-sm sm:text-base text-white">
-                    <AnimatedNumber value={100} suffix="%" />
-                  </div>
-                  <div className="text-[10px] text-slate-400 font-medium mt-0.5">
-                    SIH Target
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
+              <span>Watch: sticky engineering roadmap</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </a>
+            <span className="hidden sm:inline-flex items-center gap-1 text-[#71717a] font-mono text-[11px]">
+              <Terminal className="w-3 h-3" />
+              <span>Ctrl + ` for shell</span>
+            </span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

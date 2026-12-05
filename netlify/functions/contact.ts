@@ -68,9 +68,33 @@ export const handler: Handler = async (event) => {
       };
     }
 
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
+    const trimmedName = String(name).replace(/[\r\n<>]/g, ' ').trim();
+    const trimmedEmail = String(email).replace(/[\r\n\s]/g, '').trim();
+    const trimmedMessage = String(message).replace(/[<>]/g, '').trim();
+
+    if (trimmedName.length < 2 || trimmedName.length > 120) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ error: 'Name must be between 2 and 120 characters.' })
+      };
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail) || trimmedEmail.length > 160) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ error: 'Please provide a valid email address.' })
+      };
+    }
+
+    if (trimmedMessage.length < 5 || trimmedMessage.length > 4000) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ error: 'Message must be between 5 and 4000 characters.' })
+      };
+    }
 
     // 1. Primary Delivery Channel: FormSubmit.co AJAX Endpoint
     try {

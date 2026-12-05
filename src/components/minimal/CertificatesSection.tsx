@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, ExternalLink, Eye, X, CheckCircle2, Download, ShieldCheck } from 'lucide-react';
+import { ExternalLink, Eye, X, CheckCircle2, Download, ShieldCheck } from 'lucide-react';
+import { BlurRevealText } from '../effects/BlurRevealText';
 
 interface CertificateItem {
   id: string;
@@ -19,6 +20,14 @@ interface CertificateItem {
 export const CertificatesSection: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && selectedCert) setSelectedCert(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedCert]);
+
   const certificates: CertificateItem[] = [
     {
       id: 'hackerrank-sql',
@@ -27,7 +36,8 @@ export const CertificatesSection: React.FC = () => {
       title: 'HackerRank SQL (Advanced)',
       issuer: 'HackerRank Certified Professional',
       credentialId: 'HackerRank Certified 5-Star Gold Badge',
-      description: 'Demonstrated mastery of advanced relational database architecture, recursive CTEs, analytical window functions (RANK, DENSE_RANK, LEAD, LAG), and query optimization.',
+      description:
+        'Demonstrated mastery of advanced relational database architecture, recursive CTEs, analytical window functions (RANK, DENSE_RANK, LEAD, LAG), and query optimization.',
       tags: ['SQL (Advanced)', 'Window Functions', 'Query Optimization', 'Relational Schemas'],
       verifyUrl: 'https://www.hackerrank.com/certificates/3e7a4b934211',
       imageUrl: '/certificates/hackerrank_sql_advanced.png',
@@ -40,7 +50,8 @@ export const CertificatesSection: React.FC = () => {
       title: 'Infosys Springboard Python Certification',
       issuer: 'Infosys Springboard',
       credentialId: 'Infosys Springboard Accredited',
-      description: 'Certified in Python language internals, algorithmic complexity, object-oriented architecture, exception hierarchies, and modular package organization.',
+      description:
+        'Certified in Python language internals, algorithmic complexity, object-oriented architecture, exception hierarchies, and modular package organization.',
       tags: ['Python Internals', 'OOP Design', 'Data Structures', 'Infosys Accredited'],
       verifyUrl: 'https://infyspringboard.onwingspan.com/',
       imageUrl: '/certificates/infosys_python_certification.png',
@@ -53,7 +64,8 @@ export const CertificatesSection: React.FC = () => {
       title: 'Python 101 for Data Science',
       issuer: 'Cognitive Class · Powered by IBM Developer Skills Network',
       credentialId: 'ebedc993179f41149ed2a7fb0c83b612',
-      description: 'Rigorous computational evaluation in Python programming for Data Science. Certified in data structures, functions, exception handling, and data processing with Pandas and NumPy.',
+      description:
+        'Rigorous computational evaluation in Python programming for Data Science. Certified in data structures, functions, exception handling, and data processing with Pandas and NumPy.',
       tags: ['Python', 'Data Science', 'IBM Network', 'Pandas', 'NumPy'],
       verifyUrl: 'https://courses.cognitiveclass.ai/certificates/ebedc993179f41149ed2a7fb0c83b612',
       pdfUrl: '/certificates/ibm_python_data_science.pdf',
@@ -66,7 +78,8 @@ export const CertificatesSection: React.FC = () => {
       title: 'Computer Programming in C Language',
       issuer: 'Lovely Professional University & iamneo (An NIIT Venture)',
       credentialId: '23dK7aL4bM5Dj3Dk3BIl',
-      description: '150 hours of intensive coursework covering memory architecture, pointers, dynamic memory allocation, procedural recursion, and custom data structures.',
+      description:
+        '150 hours of intensive coursework covering memory architecture, pointers, dynamic memory allocation, procedural recursion, and custom data structures.',
       tags: ['C Language', 'Memory Management', 'Pointers', 'LPU Academics'],
       verifyUrl: 'https://lpucolab438.examly.io/certificate/U2FsdGVkX1%2B%2FuDSBq1oWD2CCNJq0i3IvFc%2F92Re%2F%2F6I%3D',
       pdfUrl: '/certificates/c_programming_certificate.pdf',
@@ -79,7 +92,8 @@ export const CertificatesSection: React.FC = () => {
       title: 'Introduction to Large Language Models (LLMs)',
       issuer: 'Indian Institute of Technology Madras · NPTEL',
       credentialId: 'NPTEL26CS171MANUAL0000154',
-      description: '12-week rigorous academic specialization covering Transformer architectures, self-attention mechanics, tokenization, pre-training objectives, and fine-tuning.',
+      description:
+        '12-week rigorous academic specialization covering Transformer architectures, self-attention mechanics, tokenization, pre-training objectives, and fine-tuning.',
       tags: ['Transformers', 'Attention', 'LLM Architectures', 'IIT Madras'],
       pdfUrl: '/certificates/nptel_llm_certificate.pdf',
       imageUrl: '/certificates/nptel_llm_certificate.png',
@@ -87,126 +101,129 @@ export const CertificatesSection: React.FC = () => {
   ];
 
   return (
-    <section id="certificates" className="py-20 px-6 sm:px-10 max-w-7xl mx-auto border-t border-black/[0.06]">
-      {/* Header */}
-      <div className="mb-12">
-        <span className="font-sans font-bold text-xs tracking-wider uppercase text-[#6366F1] block mb-2">
-          — CERTIFICATES
-        </span>
-        <h2 className="text-4xl sm:text-5xl font-extrabold text-[#111827] tracking-tight font-sans">
-          Verified Accreditations.
-        </h2>
-        <p className="text-sm sm:text-base text-[#4B5563] max-w-2xl mt-2 leading-relaxed font-normal">
-          Click any credential to inspect the verified certificate and evaluation criteria.
-        </p>
-      </div>
+    <section id="certificates" className="py-20 sm:py-24 px-5 sm:px-10 max-w-7xl mx-auto border-t border-white/10 relative overflow-hidden">
+      {/* Subtle Dot-Grid Certification Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.14]"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
 
-      {/* Grid of Certificates */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {certificates.map((cert, idx) => (
-          <motion.div
-            key={cert.id}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            whileHover={{ y: -6, scale: 1.015 }}
-            transition={{ duration: 0.35, delay: idx * 0.05 }}
-            onClick={() => setSelectedCert(cert)}
-            className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs hover:shadow-xl hover:border-indigo-200 transition-all flex flex-col justify-between cursor-pointer group"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="bg-indigo-50 text-[#6366F1] text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                  {cert.badge}
+      <div className="relative z-10">
+        {/* Header */}
+        <div className="mb-12">
+          <span className="font-sans font-bold text-xs tracking-widest uppercase text-[#ff8a3d] flex items-center gap-1.5 mb-3">
+            <ShieldCheck className="w-4 h-4" />
+            <span>— PROOF YOU BUILT IT</span>
+          </span>
+          <BlurRevealText
+            text="Verified Accreditations."
+            gradientHighlight="Accreditations."
+            className="fx-h2 text-4xl sm:text-5xl lg:text-6xl"
+          />
+          <p className="text-sm sm:text-base text-[#b9b9c0] max-w-2xl mt-3 leading-relaxed">
+            Click any credential card to inspect the official certificate preview and verification ID.
+          </p>
+        </div>
+
+        {/* Grid of Certificates */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {certificates.map((cert) => (
+            <div
+              key={cert.id}
+              onClick={() => setSelectedCert(cert)}
+              className="fx-card rounded-2xl p-6 hover:border-[#e864a8]/55 hover:shadow-[0_20px_50px_-15px_rgba(232,100,168,0.35)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="bg-[#ff9a45]/15 text-[#ff9a45] border border-[#ff9a45]/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    {cert.badge}
+                  </span>
+                  <span className="text-xs font-mono text-[#71717a] font-semibold">{cert.year}</span>
+                </div>
+
+                <h3 className="font-sans font-bold text-lg text-white group-hover:text-[#ff9a45] transition-colors leading-snug">
+                  {cert.title}
+                </h3>
+
+                <div className="text-xs font-medium text-[#b9b9c0] mt-1">{cert.issuer}</div>
+
+                <p className="text-xs text-[#71717a] mt-3 line-clamp-2 leading-relaxed">{cert.description}</p>
+              </div>
+
+              <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white group-hover:text-[#e864a8] transition-colors">
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Inspect Credential</span>
                 </span>
-                <span className="text-xs font-mono text-slate-400 font-semibold">{cert.year}</span>
+                <span className="text-[11px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>Verified</span>
+                </span>
               </div>
-
-              <h3 className="font-sans font-bold text-lg text-[#111827] group-hover:text-[#6366F1] transition-colors leading-snug">
-                {cert.title}
-              </h3>
-
-              <div className="text-xs font-medium text-slate-600 mt-1">
-                {cert.issuer}
-              </div>
-
-              <p className="text-xs text-[#4B5563] mt-3 line-clamp-2 leading-relaxed">
-                {cert.description}
-              </p>
             </div>
-
-            <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] group-hover:text-[#6366F1] transition-colors">
-                <Eye className="w-3.5 h-3.5" />
-                <span>View Certificate</span>
-              </span>
-              <span className="text-[11px] font-mono text-emerald-600 font-semibold flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" />
-                <span>Verified</span>
-              </span>
-            </div>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
 
       {/* Certificate Modal Viewer */}
       <AnimatePresence>
         {selectedCert && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm">
+          <div
+            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative"
+              transition={{ duration: 0.15 }}
+              onClick={(e) => e.stopPropagation()}
+              className="fx-card-glow rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative text-white"
             >
-              {/* Close Button */}
               <button
                 onClick={() => setSelectedCert(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer transition-colors"
+                className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer transition-colors"
                 aria-label="Close Modal"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="mb-4">
-                <span className="bg-indigo-50 text-[#6366F1] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                <span className="bg-[#ff9a45]/15 text-[#ff9a45] border border-[#ff9a45]/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                   {selectedCert.badge}
                 </span>
-                <h3 className="text-2xl font-bold text-[#111827] mt-2 font-sans">
+                <h3 className="text-2xl font-extrabold text-white mt-2 font-sans">
                   {selectedCert.title}
                 </h3>
-                <p className="text-sm text-slate-600 mt-0.5">{selectedCert.issuer}</p>
+                <p className="text-sm text-[#b9b9c0] mt-0.5">{selectedCert.issuer}</p>
               </div>
 
-              {/* Certificate Image / Preview Frame */}
-              <div className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden my-4 relative flex items-center justify-center min-h-[280px]">
+              <div className="bg-black/60 border border-white/10 rounded-xl overflow-hidden my-4 relative flex items-center justify-center min-h-[260px]">
                 {selectedCert.imageUrl ? (
                   <img
                     src={selectedCert.imageUrl}
                     alt={selectedCert.title}
-                    className="w-full h-auto max-h-[460px] object-contain shadow-xs"
+                    className="w-full h-auto max-h-[460px] object-contain"
                     onError={(e) => {
-                      // Fallback to stylized credential card
                       e.currentTarget.style.display = 'none';
                     }}
                   />
                 ) : null}
 
-                {/* Verification Overlay Watermark */}
-                <div className="absolute bottom-3 right-3 bg-[#0B1320]/80 backdrop-blur-md border border-emerald-500/30 text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+                <div className="absolute bottom-3 right-3 bg-[#0B0F19]/90 backdrop-blur-md border border-emerald-500/35 text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Officially Verified Credential</span>
                 </div>
               </div>
 
-              {/* Description & Details */}
-              <p className="text-sm text-[#4B5563] leading-relaxed my-4">
-                {selectedCert.description}
-              </p>
+              <p className="text-sm text-[#b9b9c0] leading-relaxed my-4">{selectedCert.description}</p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
-                <div className="text-xs font-mono text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+                <div className="text-xs font-mono text-[#71717a]">
                   Credential ID: {selectedCert.credentialId || 'Verified Record'}
                 </div>
 
@@ -216,7 +233,7 @@ export const CertificatesSection: React.FC = () => {
                       href={selectedCert.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-[#111827] text-white hover:bg-[#1F2937] px-4 py-2 rounded-full text-xs font-semibold shadow-xs transition-colors"
+                      className="fx-btn-primary text-xs px-4 py-2"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Verify Online</span>
@@ -227,7 +244,7 @@ export const CertificatesSection: React.FC = () => {
                     <a
                       href={selectedCert.pdfUrl}
                       download
-                      className="inline-flex items-center gap-1.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 px-4 py-2 rounded-full text-xs font-semibold shadow-xs transition-colors"
+                      className="fx-btn-gradient text-xs px-4 py-2"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Download</span>

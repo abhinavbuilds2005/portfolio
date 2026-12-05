@@ -11,14 +11,14 @@ interface AnimatedNumberProps {
 
 export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
   value,
-  duration = 1400,
+  duration = 950,
   suffix = '',
   prefix = '',
   className = '',
 }) => {
   const [displayValue, setDisplayValue] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-20px' });
+  const isInView = useInView(ref, { once: true, amount: 'some' });
 
   useEffect(() => {
     if (!isInView) return;
