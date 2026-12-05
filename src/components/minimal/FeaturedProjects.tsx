@@ -80,22 +80,40 @@ const ProjectSimulationCanvas: React.FC<{ id: string }> = ({ id }) => {
           className="h-44 p-4 relative overflow-hidden flex flex-col justify-between border-b border-white/10"
           style={{ background: 'radial-gradient(circle at 50% 0%, rgba(232,100,168,0.34), #0a0a0e 75%)' }}
         >
-          <div className="grid grid-cols-3 gap-2">
+          {/* Sweeping NLP Embedding Scanner */}
+          <motion.div
+            animate={{ left: ['-18%', '108%'] }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-0 bottom-0 w-10 bg-gradient-to-r from-transparent via-[#e864a8]/25 to-transparent pointer-events-none"
+          />
+          <div className="grid grid-cols-3 gap-2 relative z-10">
             {[
-              { label: 'Semantic', pct: '94%', color: '#e864a8' },
-              { label: 'Format', pct: '92%', color: '#ff9a45' },
-              { label: 'Keywords', pct: '89%', color: '#8f6cf0' },
-            ].map((item) => (
-              <div key={item.label} className="bg-black/70 border border-white/10 rounded-xl p-2 text-center">
+              { label: 'Semantic', pct: '94%', w: '94%', color: '#e864a8' },
+              { label: 'Format', pct: '92%', w: '92%', color: '#ff9a45' },
+              { label: 'Keywords', pct: '89%', w: '89%', color: '#8f6cf0' },
+            ].map((item, i) => (
+              <div key={item.label} className="bg-black/75 border border-white/10 rounded-xl p-2 text-center overflow-hidden">
                 <div className="font-mono text-xs font-extrabold" style={{ color: item.color }}>
                   {item.pct}
                 </div>
                 <div className="text-[9px] text-[#b9b9c0] mt-0.5">{item.label}</div>
+                <div className="h-1 bg-white/10 rounded-full mt-1.5 overflow-hidden">
+                  <motion.div
+                    initial={{ scaleX: 0.35 }}
+                    animate={{ scaleX: [0.45, 1, 0.72, 1] }}
+                    transition={{ duration: 2.4, delay: i * 0.25, repeat: Infinity, ease: 'easeInOut' }}
+                    style={{ backgroundColor: item.color, transformOrigin: 'left', width: item.w }}
+                    className="h-full rounded-full"
+                  />
+                </div>
               </div>
             ))}
           </div>
-          <div className="bg-black/80 border border-[#e864a8]/40 rounded-xl px-3 py-2 flex items-center justify-between text-[11px] font-mono">
-            <span className="text-white">Rolling Chunks (MiniLM-L6)</span>
+          <div className="bg-black/80 border border-[#e864a8]/40 rounded-xl px-3 py-2 flex items-center justify-between text-[11px] font-mono relative z-10">
+            <span className="text-white flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e864a8] animate-ping" />
+              Rolling Chunks (MiniLM-L6)
+            </span>
             <span className="text-[#e864a8] font-bold">92% ATS ✓</span>
           </div>
         </div>
@@ -107,13 +125,38 @@ const ProjectSimulationCanvas: React.FC<{ id: string }> = ({ id }) => {
           className="h-44 p-4 relative overflow-hidden flex items-center justify-between gap-2 border-b border-white/10"
           style={{ background: 'radial-gradient(circle at 50% 0%, rgba(6,182,212,0.3), #0a0a0e 75%)' }}
         >
-          <div className="flex-1 h-24 rounded-xl bg-black/70 border border-cyan-400/35 flex flex-col items-center justify-center p-2">
-            <Fingerprint className="w-6 h-6 text-cyan-400 animate-pulse" />
+          {/* FaceNet 128D with continuous vertical biometric scan line */}
+          <div className="flex-1 h-24 rounded-xl bg-black/75 border border-cyan-400/40 flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <motion.div
+              animate={{ top: ['8%', '86%', '8%'] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_10px_#22d3ee]"
+            />
+            <Fingerprint className="w-6 h-6 text-cyan-400" />
             <span className="font-mono text-[9px] text-white mt-1.5">FaceNet 128D</span>
           </div>
-          <div className="font-mono text-xs font-bold text-cyan-300 animate-pulse">⇄</div>
-          <div className="flex-1 h-24 rounded-xl bg-black/70 border border-[#8f6cf0]/45 flex flex-col items-center justify-center p-2">
-            <Sparkles className="w-6 h-6 text-[#8f6cf0]" />
+
+          {/* Animated fusion packet traveling across modality bridge */}
+          <div className="relative w-8 flex items-center justify-center">
+            <div className="w-full h-px bg-gradient-to-r from-cyan-400/50 to-[#8f6cf0]/50" />
+            <motion.span
+              animate={{ x: [-12, 12, -12] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#22d3ee]"
+            />
+          </div>
+
+          {/* Voiceprint with continuous multi-band equalizer bars */}
+          <div className="flex-1 h-24 rounded-xl bg-black/75 border border-[#8f6cf0]/45 flex flex-col items-center justify-center p-2">
+            <div className="flex items-end gap-1 h-6">
+              {[45, 90, 65, 100, 55].map((h, i) => (
+                <span
+                  key={i}
+                  style={{ height: `${h}%`, animation: `fx-bxBar 1.2s ease-in-out ${i * 0.14}s infinite` }}
+                  className="w-1 rounded-full bg-gradient-to-t from-[#8f6cf0] to-cyan-300 origin-bottom"
+                />
+              ))}
+            </div>
             <span className="font-mono text-[9px] text-white mt-1.5">Voiceprint</span>
           </div>
         </div>
@@ -123,19 +166,39 @@ const ProjectSimulationCanvas: React.FC<{ id: string }> = ({ id }) => {
       return (
         <div
           className="h-44 p-4 relative overflow-hidden flex flex-col justify-between border-b border-white/10"
-          style={{ background: 'radial-gradient(circle at 50% 0%, rgba(59,130,246,0.32), #0a0a0e 75%)' }}
+          style={{ background: 'radial-gradient(circle at 50% 0%, rgba(59,130,246,0.34), #0a0a0e 75%)' }}
         >
-          <div className="flex flex-wrap gap-1.5">
-            {['SMOTE In-Fold', 'PR-AUC Frontier', 'SHAP Odds'].map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 font-mono text-[10px] font-semibold"
-              >
-                {tag}
-              </span>
-            ))}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {['SMOTE', 'PR-AUC 0.89', 'SHAP'].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 font-mono text-[9px] font-semibold"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0" />
           </div>
-          <div className="bg-black/80 border border-white/15 rounded-xl p-2.5 flex items-center justify-between font-mono text-[11px]">
+
+          {/* Live animated SHAP Risk Attribution Bars + Gliding Threshold Cursor */}
+          <div className="relative flex items-end gap-1.5 h-14 px-2 pt-1">
+            {[38, 62, 48, 86, 72, 92, 58, 80].map((h, i) => (
+              <div
+                key={i}
+                style={{ height: `${h}%`, animation: `fx-bxBar 1.9s ease-in-out ${i * 0.13}s infinite` }}
+                className="flex-1 rounded-t bg-gradient-to-t from-blue-600/40 via-sky-400/80 to-emerald-400 origin-bottom"
+              />
+            ))}
+            <motion.div
+              animate={{ left: ['10%', '86%', '10%'] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-0 bottom-0 w-0.5 bg-sky-300/80 shadow-[0_0_8px_#38bdf8] pointer-events-none"
+            />
+          </div>
+
+          <div className="bg-black/80 border border-white/15 rounded-xl p-2 flex items-center justify-between font-mono text-[11px]">
             <span className="text-zinc-300">Default Risk Model</span>
             <span className="text-emerald-400 font-bold">0% CV Leakage ✓</span>
           </div>
@@ -148,18 +211,27 @@ const ProjectSimulationCanvas: React.FC<{ id: string }> = ({ id }) => {
           className="h-44 p-4 relative overflow-hidden flex flex-col justify-between border-b border-white/10"
           style={{ background: 'radial-gradient(circle at 50% 0%, rgba(255,154,69,0.3), #0a0a0e 75%)' }}
         >
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-rose-500" />
-            <span className="w-2 h-2 rounded-full bg-amber-500" />
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="font-mono text-[10px] text-zinc-400 ml-1">portfolio.build()</span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-rose-500" />
+              <span className="w-2 h-2 rounded-full bg-amber-500" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="font-mono text-[10px] text-zinc-400 ml-1">portfolio.build()</span>
+            </div>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff9a45] animate-ping" />
           </div>
           <div className="space-y-1.5 font-mono text-[10px]">
-            <div className="px-2.5 py-1.5 rounded-lg bg-black/75 border border-white/10 text-zinc-300">
-              $ tsc --noEmit &amp;&amp; vite build
+            <div className="px-2.5 py-1.5 rounded-lg bg-black/75 border border-white/10 text-zinc-300 flex items-center justify-between">
+              <span>$ tsc --noEmit &amp;&amp; vite build</span>
+              <span className="text-[#ff9a45] animate-pulse">●</span>
             </div>
-            <div className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-bold">
-              ✓ Serverless + UI Verified
+            <div className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-bold relative overflow-hidden">
+              <motion.div
+                animate={{ x: ['-100%', '220%'] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/20 to-transparent pointer-events-none"
+              />
+              <span className="relative z-10">✓ Serverless + UI Verified</span>
             </div>
           </div>
         </div>
