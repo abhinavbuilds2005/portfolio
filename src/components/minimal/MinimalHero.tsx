@@ -72,8 +72,8 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
       id="home"
       className="relative pt-24 sm:pt-28 pb-16 px-5 sm:px-10 overflow-hidden bg-black"
     >
-      {/* Subtle Fractal Noise Texture */}
-      <div className="absolute inset-0 fx-noise opacity-[0.04] pointer-events-none" />
+      {/* Subtle Fractal Noise Texture (desktop only to keep mobile touch scroll smooth) */}
+      <div className="hidden sm:block absolute inset-0 fx-noise opacity-[0.04] pointer-events-none" />
 
       {/* =================================================================== */}
       {/* FIRST 100VH STAGE: CENTERED DISPLAY H1 + INTERACTIVE PINK HORIZON   */}

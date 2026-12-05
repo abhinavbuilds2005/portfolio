@@ -16,27 +16,35 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
   const [currentSection, setCurrentSection] = useState(activeSection);
 
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-
-      const sections = ['home', 'about', 'experience', 'journey', 'projects', 'skills', 'leetcode', 'guarantees', 'certificates', 'contact'];
-      const scrollPos = window.scrollY + 240;
-
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setCurrentSection(id);
-            break;
-          }
-        }
-      }
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const next = window.scrollY > 30;
+        setScrolled((prev) => (prev === next ? prev : next));
+      });
     };
 
+    const sections = ['home', 'about', 'experience', 'journey', 'projects', 'skills', 'leetcode', 'guarantees', 'certificates', 'contact'];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrentSection(entry.target.id);
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const navLinks = [
@@ -91,7 +99,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
               'linear-gradient(to left, rgba(255,255,255,0.28), rgba(255,255,255,0.04), rgba(255,255,255,0.28))',
           }}
         >
-          <nav className="bg-[#0C0C0C]/90 backdrop-blur-xl rounded-full px-3 py-1.5 flex items-center gap-1">
+          <nav className="bg-[#0C0C0C]/92 lg:backdrop-blur-md rounded-full px-3 py-1.5 flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = currentSection === link.id;
               return (
@@ -149,7 +157,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
 
       {/* Mobile Dropdown Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden mt-3 mx-4 rounded-2xl bg-[#0c0c0c]/95 backdrop-blur-xl border border-white/15 p-5 shadow-2xl space-y-2">
+        <div className="lg:hidden mt-3 mx-4 rounded-2xl bg-[#0c0c0c] border border-white/15 p-5 shadow-xl space-y-2">
           <div className="grid grid-cols-2 gap-2">
             {navLinks.map((link) => (
               <a

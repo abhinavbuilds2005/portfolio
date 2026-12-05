@@ -286,7 +286,7 @@ export const MinimalJourneyMap: React.FC = () => {
             <div
               key={wp.id}
               style={{ top: `${88 + idx * 14}px` }}
-              className={`sticky rounded-3xl p-6 sm:p-9 border border-white/15 bg-gradient-to-br ${cardSurfaceStyles[idx % cardSurfaceStyles.length]} shadow-[0_28px_70px_-15px_rgba(0,0,0,0.9)] backdrop-blur-xl`}
+              className={`sticky rounded-3xl p-6 sm:p-9 border border-white/15 bg-gradient-to-br ${cardSurfaceStyles[idx % cardSurfaceStyles.length]} shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)]`}
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 {/* Left Content */}

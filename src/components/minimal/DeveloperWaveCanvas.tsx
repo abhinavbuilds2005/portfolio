@@ -11,8 +11,24 @@ export const DeveloperWaveCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let t = 0;
+    let isVisible = true;
+    const isLowPower = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const nowVis = entries[0]?.isIntersecting ?? true;
+        if (nowVis && !isVisible && !document.hidden) {
+          isVisible = true;
+          animationFrameId = requestAnimationFrame(render);
+        } else {
+          isVisible = nowVis;
+        }
+      },
+      { rootMargin: '120px' }
+    );
+    io.observe(canvas);
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -33,14 +49,15 @@ export const DeveloperWaveCanvas: React.FC = () => {
     canvas.addEventListener('mouseleave', handleMouseLeave);
 
     const render = () => {
+      if (!isVisible || document.hidden) return;
       const width = canvas.width;
       const height = canvas.height;
 
       ctx.clearRect(0, 0, width, height);
 
       // Grid dimensions for the 3D perspective terrain wave
-      const rows = 18;
-      const cols = 42;
+      const rows = isLowPower ? 12 : 18;
+      const cols = isLowPower ? 28 : 42;
 
       for (let r = 0; r < rows; r++) {
         const progress = r / rows;
@@ -89,11 +106,9 @@ export const DeveloperWaveCanvas: React.FC = () => {
               : `rgba(143, 108, 240, ${alpha * 0.62})`;
           }
 
-          // Draw small dots
-          const dotSize = 1.2 + progress * 0.8;
-          ctx.beginPath();
-          ctx.arc(x, y, dotSize, 0, Math.PI * 2);
-          ctx.fill();
+          // Draw small dots (fast fillRect avoids path construction overhead per frame)
+          const dotSize = 2.2 + progress * 1.4;
+          ctx.fillRect(x - dotSize * 0.5, y - dotSize * 0.5, dotSize, dotSize);
         }
       }
 
@@ -104,6 +119,7 @@ export const DeveloperWaveCanvas: React.FC = () => {
     render();
 
     return () => {
+      io.disconnect();
       canvas.removeEventListener('mousemove', handleMouseMove);
       canvas.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(animationFrameId);

@@ -21,6 +21,7 @@ export const BlurRevealText: React.FC<BlurRevealTextProps> = ({
 }) => {
   const ref = useRef<HTMLHeadingElement>(null);
   const [revealed, setRevealed] = useState(false);
+  const useBlur = typeof window !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(pointer: coarse)').matches;
 
   useEffect(() => {
     const el = ref.current;
@@ -70,10 +71,10 @@ export const BlurRevealText: React.FC<BlurRevealTextProps> = ({
                   style={{
                     transitionDelay: `${delayMs}ms`,
                     opacity: revealed ? 1 : 0.25,
-                    filter: revealed ? 'blur(0px)' : 'blur(6px)',
+                    ...(useBlur ? { filter: revealed ? 'blur(0px)' : 'blur(6px)' } : {}),
                     transform: revealed ? 'translateY(0)' : 'translateY(8px)',
                   }}
-                  className={`inline-block transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`inline-block transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     isGradient ? 'fx-grad-text' : ''
                   }`}
                 >

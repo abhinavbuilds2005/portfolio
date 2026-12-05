@@ -19,6 +19,8 @@ export const PlasmaHorizonCanvas: React.FC<PlasmaHorizonCanvasProps> = ({ sectio
 
     let animId = 0;
     let time = 0;
+    let isVisible = true;
+    const isLowPower = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
 
     // Cursor tracking relative to canvas
     const pointer = {
@@ -34,13 +36,35 @@ export const PlasmaHorizonCanvas: React.FC<PlasmaHorizonCanvasProps> = ({ sectio
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = isLowPower ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       const w = parent.clientWidth;
       const h = parent.clientHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const nowVis = entries[0]?.isIntersecting ?? true;
+        if (nowVis && !isVisible && !document.hidden) {
+          isVisible = true;
+          animId = requestAnimationFrame(draw);
+        } else {
+          isVisible = nowVis;
+        }
+      },
+      { rootMargin: '120px' }
+    );
+    io.observe(canvas);
+
+    const onVisibility = () => {
+      if (!document.hidden && isVisible) {
+        cancelAnimationFrame(animId);
+        animId = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     resize();
     window.addEventListener('resize', resize);
@@ -67,6 +91,7 @@ export const PlasmaHorizonCanvas: React.FC<PlasmaHorizonCanvasProps> = ({ sectio
     hostEl.addEventListener('mouseleave', onMouseLeave as EventListener);
 
     const draw = () => {
+      if (!isVisible || document.hidden) return;
       const parent = canvas.parentElement;
       if (!parent) {
         animId = requestAnimationFrame(draw);
@@ -105,7 +130,7 @@ export const PlasmaHorizonCanvas: React.FC<PlasmaHorizonCanvasProps> = ({ sectio
       ctx.restore();
 
       // Build deformed plasma curve points along top semicircle visible across [0 .. w]
-      const segments = 180;
+      const segments = isLowPower ? 72 : 160;
       const points: { x: number; y: number }[] = [];
 
       for (let i = 0; i <= segments; i++) {
@@ -143,15 +168,24 @@ export const PlasmaHorizonCanvas: React.FC<PlasmaHorizonCanvasProps> = ({ sectio
         }
       };
 
-      // 2. Wide Outer Neon Pink/Crimson Halo
+      // 2. Wide Outer Neon Pink/Crimson Halo (translucent multi-stroke avoids mobile shadowBlur stalls)
       ctx.save();
       traceArc();
-      ctx.lineWidth = 18;
       ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(232, 100, 168, 0.28)';
-      ctx.shadowBlur = 55;
-      ctx.shadowColor = '#e864a8';
-      ctx.stroke();
+      if (isLowPower) {
+        ctx.lineWidth = 34;
+        ctx.strokeStyle = 'rgba(232, 100, 168, 0.14)';
+        ctx.stroke();
+        ctx.lineWidth = 18;
+        ctx.strokeStyle = 'rgba(232, 100, 168, 0.28)';
+        ctx.stroke();
+      } else {
+        ctx.lineWidth = 18;
+        ctx.strokeStyle = 'rgba(232, 100, 168, 0.28)';
+        ctx.shadowBlur = 42;
+        ctx.shadowColor = '#e864a8';
+        ctx.stroke();
+      }
       ctx.restore();
 
       // 3. Vibrant Mid Tri-Color Gradient Laser Glow (Violet -> Hot Pink -> Warm Coral/Orange -> Hot Pink)
@@ -166,8 +200,10 @@ export const PlasmaHorizonCanvas: React.FC<PlasmaHorizonCanvasProps> = ({ sectio
       traceArc();
       ctx.lineWidth = 7;
       ctx.strokeStyle = rimGrad;
-      ctx.shadowBlur = 26;
-      ctx.shadowColor = '#f472b6';
+      if (!isLowPower) {
+        ctx.shadowBlur = 22;
+        ctx.shadowColor = '#f472b6';
+      }
       ctx.stroke();
       ctx.restore();
 
@@ -183,8 +219,10 @@ export const PlasmaHorizonCanvas: React.FC<PlasmaHorizonCanvasProps> = ({ sectio
       traceArc();
       ctx.lineWidth = 2.8;
       ctx.strokeStyle = coreGrad;
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = '#ffffff';
+      if (!isLowPower) {
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = '#ffffff';
+      }
       ctx.stroke();
       ctx.restore();
 
@@ -216,6 +254,8 @@ export const PlasmaHorizonCanvas: React.FC<PlasmaHorizonCanvasProps> = ({ sectio
 
     return () => {
       cancelAnimationFrame(animId);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('resize', resize);
       hostEl.removeEventListener('mousemove', onMouseMove as EventListener);
       hostEl.removeEventListener('mouseleave', onMouseLeave as EventListener);

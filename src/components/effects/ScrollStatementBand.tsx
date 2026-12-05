@@ -13,29 +13,43 @@ export const ScrollStatementBand: React.FC<ScrollStatementBandProps> = ({ statem
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
     let rafId = 0;
+    let isInView = false;
 
     const updateProgress = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 900;
-      // Compute progress between entering lower 85% of viewport and reaching upper 35%
       const startY = vh * 0.85;
       const endY = vh * 0.3;
-      const raw = (startY - rect.top) / (startY - endY);
-      setProgress(Math.max(0.15, Math.min(1, raw)));
+      const next = Math.round(Math.max(0.15, Math.min(1, (startY - rect.top) / (startY - endY))) * 40) / 40;
+      setProgress((prev) => (prev === next ? prev : next));
     };
 
     const onScroll = () => {
+      if (!isInView) return;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(updateProgress);
     };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? false;
+        if (isInView) updateProgress();
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(el);
 
     updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
 
     return () => {
+      io.disconnect();
       cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
