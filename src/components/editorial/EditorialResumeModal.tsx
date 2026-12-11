@@ -281,6 +281,7 @@ export const EditorialResumeModal: React.FC<EditorialResumeModalProps> = ({ isOp
                 Certifications
               </h2>
               <ul className="list-disc list-outside ml-5 text-xs sm:text-sm text-[#1f2937] space-y-1">
+                <li>Lovely Professional University – Gear UP Season 5: Gateway to Smart India Hackathon (Cert No. 510168, Issued Nov 2026)</li>
                 <li>HackerRank – SQL (Advanced)</li>
                 <li>NPTEL (IIT Madras) – Introduction to Large Language Models (LLMs), 12-week course, Jul–Oct 2026</li>
               </ul>

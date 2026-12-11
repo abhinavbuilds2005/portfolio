@@ -96,7 +96,7 @@ export const EditorialTerminalModal: React.FC<EditorialTerminalModalProps> = ({
                 ['projects', 'List 6+ deployed AI systems'],
                 ['resume', 'Output dossier & PDF link'],
                 ['sih', "Smart India Hackathon '26 details"],
-                ['certifications', '5 verified technical credentials'],
+                ['certifications', '6 verified technical credentials'],
                 ['skills', 'Core AI, CV, NLP & backend stack'],
                 ['metrics', 'Latency & accuracy benchmarks'],
                 ['tamper-check', 'Run DocuShield ELA scan'],
@@ -183,6 +183,15 @@ export const EditorialTerminalModal: React.FC<EditorialTerminalModalProps> = ({
             <p>Project: <span className="text-white font-bold">DocuShield AI</span> — Automated Forensic Screening System</p>
             <p>Modules: Error Level Analysis (95% recompression), ORB + RANSAC Copy-Move, ICAO Doc 9303, Verhoeff D5 checksum.</p>
             <p className="text-emerald-400">Performance: 90+ automated forensic tests (100% pass), &lt;42ms inference, 5 ID classes.</p>
+            <div className="pt-1.5">
+              <a
+                href="/certificates/sih_gateway_certificate.pdf"
+                download="Abhinav_Anand_SIH_Certificate_510168.pdf"
+                className="inline-block fx-btn-gradient text-white px-3 py-1 rounded-full font-mono text-[11px] font-bold"
+              >
+                DOWNLOAD SIH CERTIFICATE PDF ↗
+              </a>
+            </div>
           </div>
         );
         break;
@@ -257,12 +266,13 @@ export const EditorialTerminalModal: React.FC<EditorialTerminalModalProps> = ({
       case 'certifications':
         outputNode = (
           <div className="space-y-1.5 text-xs text-[#b9b9c0]">
-            <p className="text-[#e864a8] font-bold">VERIFIED TECHNICAL ACCREDITATIONS (5 TOTAL):</p>
-            <p>1. <span className="text-white font-bold">NPTEL &amp; IIT Madras</span> — Introduction to Large Language Models (LLMs)</p>
-            <p>2. <span className="text-white font-bold">LPU &amp; iamneo (NIIT)</span> — Computer Programming in C (150 Hours)</p>
-            <p>3. <span className="text-white font-bold">IBM &amp; Cognitive Class</span> — Python 101 for Data Science (PY0101EN)</p>
-            <p>4. <span className="text-white font-bold">HackerRank SQL (Advanced)</span> — ID: 3E7A4B934211</p>
-            <p>5. <span className="text-white font-bold">Infosys Springboard</span> — Introduction to Python</p>
+            <p className="text-[#e864a8] font-bold">VERIFIED TECHNICAL ACCREDITATIONS (6 TOTAL):</p>
+            <p>1. <span className="text-white font-bold">Smart India Hackathon (LPU)</span> — Gear UP Season 5: Gateway to SIH · Cert No: 510168</p>
+            <p>2. <span className="text-white font-bold">NPTEL &amp; IIT Madras</span> — Introduction to Large Language Models (LLMs)</p>
+            <p>3. <span className="text-white font-bold">LPU &amp; iamneo (NIIT)</span> — Computer Programming in C (150 Hours)</p>
+            <p>4. <span className="text-white font-bold">IBM &amp; Cognitive Class</span> — Python 101 for Data Science (PY0101EN)</p>
+            <p>5. <span className="text-white font-bold">HackerRank SQL (Advanced)</span> — ID: 3E7A4B934211</p>
+            <p>6. <span className="text-white font-bold">Infosys Springboard</span> — Introduction to Python</p>
           </div>
         );
         break;

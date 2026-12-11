@@ -30,6 +30,19 @@ export const CertificatesSection: React.FC = () => {
 
   const certificates: CertificateItem[] = [
     {
+      id: 'sih-gateway',
+      badge: 'SMART INDIA HACKATHON',
+      year: '2026',
+      title: 'Gear UP Season 5: Gateway to Smart India Hackathon',
+      issuer: 'Dept. of Student Research & Project – Student Welfare Wing, LPU',
+      credentialId: 'Certificate No. 510168 (Issued 03-11-2026)',
+      description:
+        'Competed in the intensive Smart India Hackathon gateway sprint (10–11 Sep 2026), engineering DocuShield AI for automated forensic document verification and tamper detection.',
+      tags: ['SIH 2026', 'DocuShield AI', 'Hackathon', 'LPU NAAC A++'],
+      pdfUrl: '/certificates/sih_gateway_certificate.pdf',
+      imageUrl: '/certificates/sih_gateway_certificate.png',
+    },
+    {
       id: 'hackerrank-sql',
       badge: '5★ GOLD BADGE',
       year: '2026',
