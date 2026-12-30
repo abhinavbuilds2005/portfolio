@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -28,10 +28,26 @@ interface MinimalHeroProps {
   onOpenResume?: () => void;
 }
 
+const HERO_THEMES = [
+  { c1: '#ff9a45', c2: '#e864a8', c3: '#8f6cf0', eyebrow: '#ff9a45', cursor: 'bg-[#e864a8]' },
+  { c1: '#38bdf8', c2: '#8f6cf0', c3: '#e864a8', eyebrow: '#38bdf8', cursor: 'bg-[#38bdf8]' },
+  { c1: '#34d399', c2: '#22d3ee', c3: '#8f6cf0', eyebrow: '#34d399', cursor: 'bg-[#34d399]' },
+  { c1: '#fbbf24', c2: '#ff6b9d', c3: '#c084fc', eyebrow: '#fbbf24', cursor: 'bg-[#fbbf24]' },
+];
+
 export const MinimalHero: React.FC<MinimalHeroProps> = ({
   onViewProjects,
   onOpenResume,
 }) => {
+  const [themeIdx, setThemeIdx] = useState(0);
+  const activeTheme = HERO_THEMES[themeIdx];
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!document.hidden) setThemeIdx((i) => (i + 1) % HERO_THEMES.length);
+    }, 2600);
+    return () => clearInterval(id);
+  }, []);
   const scrollToProjects = () => {
     if (onViewProjects) {
       onViewProjects();
@@ -103,26 +119,38 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
         {/* Interactive Canvas Glowing Pink Neon Horizon Circle + Cursor Wave Effect */}
         <PlasmaHorizonCanvas sectionRef={heroStageRef} />
 
-        <div className="max-w-4xl mx-auto text-center relative z-10 py-6">
-          {/* Clean Orange Eyebrow (eyebrow pill) */}
+        <div
+          className="max-w-4xl mx-auto text-center relative z-10 py-6"
+          style={
+            {
+              '--hc1': activeTheme.c1,
+              '--hc2': activeTheme.c2,
+              '--hc3': activeTheme.c3,
+            } as React.CSSProperties
+          }
+        >
+          {/* Auto-Cycling Dynamic Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
             className="mb-4"
           >
-            <span className="font-sans font-bold text-[13px] sm:text-[15px] tracking-wide text-[#ff8a3d]">
+            <span
+              style={{ color: activeTheme.eyebrow }}
+              className="font-sans font-bold text-[13px] sm:text-[15px] tracking-wide transition-colors duration-1000"
+            >
               Abhinav Anand · AI/ML &amp; Computer Vision Portfolio
             </span>
           </motion.div>
 
-          {/* 2-Line Display H1 + Single-Line Tri-Color Gradient Role */}
+          {/* 2-Line Display H1 + Auto-Switching Flowing Color Role */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
           >
-            <h1 className="font-sans font-extrabold text-[#f5f5f7] tracking-[-0.04em] leading-[1.02] text-[42px] sm:text-[64px] lg:text-[78px] [text-wrap:balance]">
+            <h1 className="font-sans font-extrabold text-white tracking-[-0.04em] leading-[1.02] text-[42px] sm:text-[64px] lg:text-[78px] [text-wrap:balance]">
               Abhinav Anand
               <span className="block mt-1.5 min-h-[1.18em] text-[28px] sm:text-[46px] lg:text-[58px] sm:whitespace-nowrap">
                 <TypewriterRole
@@ -137,22 +165,23 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
                   typingSpeed={58}
                   deletingSpeed={28}
                   pauseDuration={2100}
-                  className="fx-grad-text font-extrabold"
-                  cursorClassName="bg-[#ff9a45] w-[3px]"
+                  className="fx-hero-grad font-extrabold"
+                  cursorClassName={`${activeTheme.cursor} w-[3px] transition-colors duration-1000`}
                 />
               </span>
             </h1>
           </motion.div>
 
-          {/* Muted High-Contrast Bio */}
+          {/* Muted High-Contrast Bio with Balanced Highlight */}
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14 }}
-            className="text-[16px] sm:text-[19px] text-[#b9b9c0] max-w-2xl mx-auto mt-5 leading-[1.55] font-medium"
+            className="text-[16px] sm:text-[19px] text-[#c8c8d0] max-w-2xl mx-auto mt-5 leading-[1.55] font-medium"
           >
-            Most AI stays trapped in notebooks. I build multimodal document forensics, predictive ML pipelines, and{' '}
-            <strong className="text-white font-semibold">sub-42ms production systems.</strong>
+            Most AI stays trapped in notebooks. I build{' '}
+            <span className="text-white/95 font-semibold">multimodal document forensics</span>, predictive ML pipelines, and{' '}
+            <strong className="fx-hero-grad font-bold">sub-42ms production systems.</strong>
           </motion.p>
 
           {/* Dual CTAs with Embedded Coral-Pink Circle Badges (`↗`) */}

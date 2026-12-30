@@ -61,7 +61,23 @@ export const BlurRevealText: React.FC<BlurRevealTextProps> = ({
         const isGradient = highlightTokens.includes(cleanWord);
 
         return (
-          <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.26em]">
+          <span
+            key={wIdx}
+            style={
+              isGradient
+                ? {
+                    transitionDelay: `${Math.min(wIdx * 55, 320)}ms`,
+                    opacity: revealed ? 1 : 0.25,
+                    transform: revealed ? 'translateY(0)' : 'translateY(8px)',
+                  }
+                : undefined
+            }
+            className={`inline-block whitespace-nowrap mr-[0.26em] ${
+              isGradient
+                ? 'fx-grad-text transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]'
+                : ''
+            }`}
+          >
             {word.split('').map((char, cIdx) => {
               const delayMs = Math.min(charCounter * staggerMs, 680);
               charCounter++;
@@ -71,12 +87,12 @@ export const BlurRevealText: React.FC<BlurRevealTextProps> = ({
                   style={{
                     transitionDelay: `${delayMs}ms`,
                     opacity: revealed ? 1 : 0.25,
-                    ...(useBlur ? { filter: revealed ? 'blur(0px)' : 'blur(6px)' } : {}),
-                    transform: revealed ? 'translateY(0)' : 'translateY(8px)',
+                    ...(useBlur && !isGradient ? { filter: revealed ? 'blur(0px)' : 'blur(6px)' } : {}),
+                    ...(!isGradient ? { transform: revealed ? 'translateY(0)' : 'translateY(8px)' } : {}),
                   }}
-                  className={`inline-block transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    isGradient ? 'fx-grad-text' : ''
-                  }`}
+                  className={`${
+                    isGradient ? 'inline' : 'inline-block'
+                  } transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]`}
                 >
                   {char}
                 </span>

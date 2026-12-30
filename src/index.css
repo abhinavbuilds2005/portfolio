@@ -47,13 +47,42 @@
   }
 }
 
+@property --hc1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff9a45;
+}
+@property --hc2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e864a8;
+}
+@property --hc3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8f6cf0;
+}
+
 @layer components {
-  /* Tri-Color Gradient Text */
+  /* Auto-Flowing Multi-Stop Gradient Text */
   .fx-grad-text {
-    background: linear-gradient(90deg, #ff9a45 0%, #e864a8 55%, #8f6cf0 100%);
+    background-image: linear-gradient(90deg, #ff9a45 0%, #e864a8 26%, #8f6cf0 52%, #38bdf8 76%, #ff9a45 100%);
+    background-size: 260% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: fx-grad-flow 7s linear infinite;
+  }
+
+  /* Hero Morphing + Flowing Color Spectrum Text */
+  .fx-hero-grad {
+    background-image: linear-gradient(90deg, var(--hc1) 0%, var(--hc2) 34%, var(--hc3) 68%, var(--hc1) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: --hc1 1.2s ease, --hc2 1.2s ease, --hc3 1.2s ease;
+    animation: fx-grad-flow 5.5s linear infinite;
   }
 
   /* Full-Bleed Gradient Surface */
@@ -174,6 +203,15 @@
 /* ========================================================================= */
 /* KEYFRAME CHOREOGRAPHY                                 */
 /* ========================================================================= */
+@keyframes fx-grad-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 260% 50%;
+  }
+}
+
 @keyframes fx-ctaw {
   0% {
     box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35), 0 0 30px -8px rgba(232, 100, 168, 0.4);
